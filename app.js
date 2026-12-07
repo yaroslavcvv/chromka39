@@ -97,14 +97,17 @@ function bar(title, back) {
     ? `<button class="back" onclick="${back === true ? 'history.back()' : `location.hash='${back}'`}">${I.back}</button><h1>${title}</h1>`
     : `<div class="logo">${BRAND.name}<span>${BRAND.dot}</span></div>${title || ''}`;
 }
+// экраны и вкладки, которые добавляют файлы ниже (crm.js)
+const VIEWS = {}, VIEW_TAB = {};
 function route() {
   const [r, id] = decodeURIComponent(location.hash.slice(1)).split('/');
   closeSheet();
   $('#tabs').style.display = '';
   const views = { build: vBuild, projects: vProjects, project: () => vProject(id), chats: vChats, chat: () => vChat(id), market: vMarket, maker: () => vMaker(id), me: vMe, plans: vPlans, orders: vOrders, order: () => vOrder(id), price: vPrice, s: () => vShared(id), parts: () => vParts(id) };
   const def = !S.welcomed ? vWelcome : S.role === 'pro' ? vOrders : vBuild;
-  const fn = views[r] || def;
-  const tabKey = { project: 'projects', chat: 'chats', maker: 'market', plans: 'me', price: 'me', order: 'orders', parts: S.role === 'pro' ? 'orders' : 'build' }[r] || r || (S.role === 'pro' ? 'orders' : 'build');
+  const fn = VIEWS[r] ? v => VIEWS[r](v, id) : views[r] || def;
+  const vt = typeof VIEW_TAB[r] === 'function' ? VIEW_TAB[r]() : VIEW_TAB[r];
+  const tabKey = vt || { project: 'projects', chat: 'chats', maker: 'market', plans: 'me', price: 'me', order: 'orders', parts: S.role === 'pro' ? 'orders' : 'build' }[r] || r || (S.role === 'pro' ? 'orders' : 'build');
   tabs(tabKey);
   document.body.dataset.page = r || (S.role === 'pro' ? 'orders' : S.welcomed ? 'build' : 'welcome');
   const same = window._lastHash === location.hash, y = window.scrollY;
@@ -227,7 +230,7 @@ function sendTo(pid, mid) {
 function stageTag(p) {
   if (p.stage < 0) return '<span class="tag">Черновик</span>';
   if (p.stage === 0) return '<span class="tag warn">Ждёт ответа</span>';
-  if (p.stage === 6) return '<span class="tag ok">Готово</span>';
+  if (p.stage >= stagesOf(p).length - 1) return '<span class="tag ok">Готово</span>';
   return `<span class="tag acc">${stagesOf(p)[p.stage].t}</span>`;
 }
 function vProjects(v) {
@@ -257,7 +260,7 @@ function vProject(id) {
   </div>
   ${p.stage >= 0 ? `
   <div class="sec"><h2>Заказ ${p.order}</h2><span class="hint">${m ? esc(m.name) : ''}</span></div>
-  <div class="card"><div class="bar2" style="margin-bottom:12px"><i style="width:${(p.stage + 1) / 7 * 100}%"></i></div>
+  <div class="card"><div class="bar2" style="margin-bottom:12px"><i style="width:${(p.stage + 1) / stagesOf(p).length * 100}%"></i></div>
     <div class="steps">${stagesOf(p).map((s, i) => `<div class="stp ${i < p.stage ? 'done' : i === p.stage ? 'cur' : 'todo'}"><div class="n">${i < p.stage ? '✓' : i + 1}</div><div><div class="t">${s.t}</div>${i === p.stage ? `<div class="d">${s.d}</div>` : ''}</div></div>`).join('')}</div></div>
   ${chat ? `<a class="btn main block" style="margin-top:12px" href="#chat/${chat.id}">Написать производителю</a>` : ''}`
   : `

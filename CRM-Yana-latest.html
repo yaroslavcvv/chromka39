@@ -3,76 +3,105 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f6f2ec">
-<title>Фасады.Онлайн — соберите фасады для кухни</title>
+<meta name="theme-color" content="#f3f4f8">
+<title>Кромка — CRM для мебельщика и конструктор мебели</title>
+<meta name="description" content="Кромка — заказы по этапам, КП, деньги и команда мебельщика в одном телефоне. А клиенты сами собирают кухню в конструкторе.">
+<meta property="og:title" content="Кромка — CRM для мебельщика">
+<meta property="og:description" content="Заказы, КП, деньги и команда в одном телефоне. Конструктор кухни для ваших клиентов.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='1' stop-color='%234338ca'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url%28%23g%29'/%3E%3Cg transform='translate%2810 10%29 scale%281.8333%29'%3E%3Cpath d='M12 5.75 20.5 10.25 12 14.75 3.5 10.25Z' fill='%23fff' fill-opacity='.42' stroke='%23fff' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M3.5 10.25 12 14.75 20.5 10.25V13.75L12 18.25 3.5 13.75Z' fill='%23fff' stroke='%23fff' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* ===== Кромка — дизайн v54: светлый, спокойный, один акцентный цвет (меняется в «Ещё») ===== */
 :root{
-  --bg:#f6f2ec; --card:#fff; --line:#e8e0d5; --line2:#d9cebf;
-  --text:#2b241e; --muted:#7d7064; --soft:#f0e9df;
-  --acc:#2f5d50; --acc-soft:#e3ece8; --brown:#8a6a45;
-  --ok:#3d7a4a; --warn:#b5782a; --bad:#b4483c;
-  --r:12px;
+  --bg:#f3f4f8; --card:#fff; --line:#e6e8ef; --line2:#d6dae3;
+  --text:#141826; --muted:#5f6577; --faint:#9aa0ae; --soft:#eef0f5; --soft2:#f7f8fb;
+  --acc:#4f46e5; --acc-2:#4338ca; --acc-soft:#eef0ff; --acc-ink:#3730a3; --brown:var(--acc);
+  --ok:#16a34a; --ok-soft:#e6f6ec; --ok-ink:#15803d;
+  --warn:#d97706; --warn-soft:#fdf2e0; --warn-ink:#b45309;
+  --bad:#e5484d; --bad-soft:#fdecec; --bad-ink:#c8333a;
+  --r:16px; --sh:0 1px 2px rgba(20,24,38,.05); --sh2:0 16px 44px rgba(20,24,38,.16);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{background:#ebe5dc;color:var(--text);font:16px/1.45 "Golos Text",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{background:#e8eaf0;color:var(--text);font:16px/1.45 "Golos Text",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+b,strong{font-weight:600}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
 img,svg{display:block}
 
 .shell{max-width:520px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;box-shadow:0 0 0 1px var(--line)}
-main{padding:8px 16px 110px}
+main{padding:6px 16px 112px}
 
-/* top bar */
-.bar{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;align-items:center;gap:10px;padding:12px 16px 10px;min-height:56px}
-.bar h1{font-size:20px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar .back{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none}
-.logo{font-weight:700;font-size:18px;letter-spacing:-.2px;flex:1}
+/* шапка */
+.bar{position:sticky;top:0;z-index:20;background:rgba(243,244,248,.86);-webkit-backdrop-filter:saturate(1.8) blur(14px);backdrop-filter:saturate(1.8) blur(14px);display:flex;align-items:center;gap:10px;padding:10px 16px;min-height:60px}
+.bar h1{font-size:19px;font-weight:700;letter-spacing:-.3px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .back{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none;box-shadow:var(--sh)}
+.bar .back svg{width:22px;height:22px}
+.logo{display:flex;align-items:center;font-weight:700;font-size:18px;letter-spacing:-.3px;flex:1}
 .logo span{color:var(--acc)}
-.iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none;position:relative}
+.logo::before,.tabs .side-logo::before{content:"";display:block;width:32px;height:32px;border-radius:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5.75 20.5 10.25 12 14.75 3.5 10.25Z' fill='%23fff' fill-opacity='.42' stroke='%23fff' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M3.5 10.25 12 14.75 20.5 10.25V13.75L12 18.25 3.5 13.75Z' fill='%23fff' stroke='%23fff' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") center/25px 25px no-repeat,linear-gradient(135deg,var(--acc),var(--acc-2));margin-right:10px;flex:none;box-shadow:0 4px 12px -6px var(--acc)}
+.iconbtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none;position:relative;color:var(--text);box-shadow:var(--sh)}
 
-/* bottom tabs */
-.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:rgba(255,255,255,.96);border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:30;backdrop-filter:blur(8px)}
-.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--muted);padding:4px 0;position:relative}
-.tabs a.on{color:var(--acc);font-weight:600}
-.tabs svg{width:24px;height:24px}
-.tabs .cnt{position:absolute;top:0;left:calc(50% + 6px);background:var(--bad);color:#fff;font-size:10px;font-weight:700;border-radius:10px;padding:0 5px;line-height:16px}
+/* нижнее меню на телефоне */
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:rgba(255,255,255,.94);border-top:1px solid var(--line);display:flex;align-items:flex-start;padding:6px 4px calc(8px + env(safe-area-inset-bottom));z-index:30;-webkit-backdrop-filter:saturate(1.8) blur(14px);backdrop-filter:saturate(1.8) blur(14px)}
+.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:500;color:var(--muted);position:relative;min-width:0;cursor:pointer}
+.tabs svg{width:24px;height:24px;padding:4px 16px;box-sizing:content-box;border-radius:999px;transition:background .15s,color .15s}
+.tabs a>span:not(.cnt){max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs a.on{color:var(--acc-ink);font-weight:600}
+.tabs a.on svg{background:var(--acc-soft);color:var(--acc)}
+.tabs a.fab{color:var(--acc-ink);font-weight:600}
+.tabs a.fab svg{background:var(--acc);color:#fff;box-shadow:0 6px 14px -6px var(--acc)}
+.tabs .cnt{position:absolute;top:-2px;left:calc(50% + 8px);background:var(--bad);color:#fff;font-size:10px;font-weight:700;border-radius:10px;padding:0 5px;line-height:16px}
 
-/* basics */
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
-.sec{margin:18px 0 8px;display:flex;align-items:baseline;gap:8px}
-.sec h2{font-size:17px;font-weight:600;flex:1}
-.sec .step{width:22px;height:22px;border-radius:50%;background:var(--text);color:#fff;font-size:12px;font-weight:600;display:inline-grid;place-items:center;flex:none;align-self:center}
+/* основа */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh)}
+.card.list{padding:2px 14px}
+.sec{margin:22px 2px 10px;display:flex;align-items:center;gap:8px}
+.sec h2{font-size:17px;font-weight:700;letter-spacing:-.2px;flex:1}
+.sec .step{width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px;font-weight:600;display:inline-grid;place-items:center;flex:none;align-self:center}
 .hint{font-size:13px;color:var(--muted)}
 .muted{color:var(--muted)}
 .row{display:flex;align-items:center;gap:10px}
 .sp{flex:1}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line2);background:var(--card);padding:11px 16px;border-radius:10px;font-weight:500;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line2);background:var(--card);padding:11px 18px;min-height:46px;border-radius:12px;font-weight:600;font-size:15px;white-space:nowrap;color:var(--text);transition:background .15s,border-color .15s,box-shadow .15s,transform .1s}
+.btn svg{width:18px;height:18px;flex:none}
 .btn:active{transform:scale(.98)}
-.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 6px 16px -8px var(--acc)}
 .btn.dark{background:var(--text);border-color:var(--text);color:#fff}
+.btn.soft{background:var(--acc-soft);border-color:transparent;color:var(--acc-ink)}
 .btn.block{width:100%}
-.btn.sm{padding:7px 11px;font-size:14px}
-.btn.link{border:0;background:none;padding:6px 0;color:var(--acc)}
-.in{width:100%;background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:11px 12px;outline:none;font-size:16px}
-.in:focus{border-color:var(--acc)}
-label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}
+.btn.big{min-height:54px;font-size:17px;padding:14px 26px;border-radius:14px}
+.btn.sm{padding:7px 12px;min-height:36px;font-size:14px;border-radius:10px}
+.btn.link{border:0;background:none;padding:6px 0;min-height:0;color:var(--acc);box-shadow:none}
+.btn.link.sm{padding:4px 0}
+.in{width:100%;background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;outline:none;font-size:16px;transition:border-color .15s,box-shadow .15s}
+.in:focus{border-color:var(--acc);box-shadow:0 0 0 4px var(--acc-soft)}
+.in.big{font-size:22px;font-weight:600;letter-spacing:-.3px}
+.in:disabled{background:var(--soft2);color:var(--faint)}
+select.in{-webkit-appearance:none;appearance:none;padding-right:38px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f6577' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/18px}
+textarea.in{line-height:1.4}
+label.f{display:block;font-size:13px;font-weight:500;color:var(--muted);margin:14px 0 6px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 4px;margin:0 -16px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid var(--line2);background:var(--card);padding:7px 13px;border-radius:20px;font-size:14px;white-space:nowrap}
-.chip.on{background:var(--text);border-color:var(--text);color:#fff}
-.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:6px;background:var(--soft);color:var(--muted);white-space:nowrap}
-.tag.ok{background:#e3efe4;color:var(--ok)} .tag.warn{background:#f6ead8;color:var(--warn)} .tag.acc{background:var(--acc-soft);color:var(--acc)}
+.chip{flex:none;border:1px solid var(--line2);background:var(--card);padding:7px 14px;border-radius:999px;font-size:14px;font-weight:500;white-space:nowrap;color:var(--text);transition:background .15s,border-color .15s,color .15s}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.tag.ok{background:var(--ok-soft);color:var(--ok-ink)} .tag.warn{background:var(--warn-soft);color:var(--warn-ink)} .tag.acc{background:var(--acc-soft);color:var(--acc-ink)} .tag.bad{background:var(--bad-soft);color:var(--bad-ink)}
+.stg{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px 3px 8px;border-radius:999px;background:var(--soft);background:color-mix(in srgb,var(--c) 13%,#fff);color:var(--text);color:color-mix(in srgb,var(--c) 72%,#141826);white-space:nowrap}
+.stg i,.sdot{width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}
 .list>*+*{border-top:1px solid var(--line)}
-.li{display:flex;align-items:center;gap:12px;padding:12px 0}
-.li .t{font-weight:500}
+.li{display:flex;align-items:center;gap:12px;padding:13px 0}
+.li .t{font-weight:600;font-size:15px}
 .li .s{font-size:13px;color:var(--muted)}
+.li>svg{width:18px;height:18px;color:var(--faint);flex:none}
 .ava{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:600;color:#fff;flex:none;font-size:16px}
 .empty{text-align:center;padding:40px 20px;color:var(--muted)}
 .empty b{display:block;color:var(--text);font-size:17px;margin-bottom:6px}
+.fi{width:40px;height:40px;border-radius:12px;background:var(--acc-soft);display:grid;place-items:center;flex:none;color:var(--acc)}
+.fi.c{background:var(--soft);background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c)}
+.fi svg,.opt .ic svg{width:22px;height:22px}
 
 /* constructor */
 .stage{background:var(--soft);border-radius:var(--r);padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -90,7 +119,7 @@ label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}
 .size .in{padding:9px 10px;text-align:center}
 .size .x{color:var(--muted);font-size:20px;background:none;border:0}
 .size-head{display:grid;grid-template-columns:1fr 1fr 74px 30px;gap:8px;font-size:12px;color:var(--muted);margin-bottom:4px;text-align:center}
-.total{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(62px + env(safe-area-inset-bottom));width:100%;max-width:520px;padding:10px 16px;background:var(--card);border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;z-index:25}
+.total{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(64px + env(safe-area-inset-bottom));width:100%;max-width:520px;padding:10px 16px;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 20px -16px rgba(20,24,38,.25);display:flex;align-items:center;gap:12px;z-index:25}
 .total b{font-size:20px;display:block;line-height:1.1}
 .total small{color:var(--muted);font-size:12.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .total>.sp{min-width:0}
@@ -99,7 +128,7 @@ label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}
 .msgs{display:flex;flex-direction:column;gap:6px;padding-bottom:80px}
 .day{align-self:center;font-size:12px;color:var(--muted);margin:10px 0 4px}
 .msg{max-width:82%;padding:8px 12px 6px;border-radius:14px;background:var(--card);border:1px solid var(--line);align-self:flex-start;font-size:15px}
-.msg.me{align-self:flex-end;background:#dcebe4;border-color:#cfe1d8}
+.msg.me{align-self:flex-end;background:var(--acc-soft);border-color:transparent}
 .msg.sys{align-self:center;background:none;border:0;font-size:13px;color:var(--muted);text-align:center;max-width:90%}
 .msg .who{font-size:12.5px;font-weight:600;color:var(--brown);margin-bottom:2px}
 .msg .tm{font-size:11px;color:var(--muted);text-align:right;margin-top:2px}
@@ -124,15 +153,17 @@ label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}
 .bar2 i{display:block;height:100%;background:var(--acc);border-radius:4px}
 
 /* sheet */
-.mask{position:fixed;inset:0;background:rgba(30,25,20,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center}
-.sh{background:var(--bg);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:8px 16px calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;animation:up .2s ease-out}
-.sh .grab{width:40px;height:4px;border-radius:2px;background:var(--line2);margin:4px auto 12px}
-.sh h3{font-size:19px;font-weight:600;margin-bottom:4px}
-@keyframes up{from{transform:translateY(30px);opacity:.5}}
-.opt{display:flex;gap:12px;align-items:center;padding:13px 12px;border:1px solid var(--line);background:var(--card);border-radius:12px;margin-top:8px;width:100%;text-align:left}
+.mask{position:fixed;inset:0;background:rgba(20,24,38,.42);z-index:50;display:flex;align-items:flex-end;justify-content:center;animation:fade .18s ease-out}
+.sh{background:var(--card);width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:8px 18px calc(22px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto;animation:up .22s cubic-bezier(.2,.8,.2,1);box-shadow:var(--sh2)}
+.sh .grab{width:40px;height:5px;border-radius:3px;background:var(--line2);margin:4px auto 14px}
+.sh h3{font-size:20px;font-weight:700;letter-spacing:-.3px;margin-bottom:4px}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+@keyframes fade{from{opacity:0}}
+@keyframes tin{from{opacity:0;transform:translate(-50%,8px)}}
+.opt{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);background:var(--card);border-radius:14px;margin-top:8px;width:100%;text-align:left;color:inherit;font:inherit;transition:border-color .15s,box-shadow .15s,transform .15s}
 .opt .ic{width:38px;height:38px;border-radius:10px;background:var(--soft);display:grid;place-items:center;flex:none}
 .opt .s{font-size:13px;color:var(--muted)}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:140px;background:var(--text);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:70;max-width:90%;text-align:center}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:140px;background:#1b1e29;color:#fff;padding:11px 18px;border-radius:14px;font-size:14px;font-weight:500;z-index:70;max-width:90%;text-align:center;box-shadow:0 12px 30px -10px rgba(20,24,38,.5);animation:tin .2s ease-out}
 
 /* welcome */
 .hello{padding:20px 4px 10px}
@@ -167,9 +198,9 @@ label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}
 .scheme.full .svgwrap{flex:1;display:flex;align-items:center}
 .svgwrap svg{width:100%;height:auto;display:block;touch-action:manipulation}
 .svgwrap g[onclick]{cursor:pointer}
-.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:2px}
-.seg button{border:0;background:none;padding:7px 12px;border-radius:8px;font-size:14px;color:var(--muted)}
-.seg button.on{background:var(--card);color:var(--text);box-shadow:0 1px 2px rgba(60,40,20,.12);font-weight:500}
+.seg{display:inline-flex;background:var(--soft);border:0;border-radius:12px;padding:3px}
+.seg button{border:0;background:none;padding:7px 12px;border-radius:9px;font-size:14px;font-weight:500;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(20,24,38,.12);font-weight:600}
 .seg.wide{display:flex;margin-bottom:10px}.seg.wide button{flex:1}
 .iconbtn.sm{width:34px;height:34px;font-size:17px}
 .iconbtn:disabled{opacity:.35}
@@ -177,11 +208,11 @@ label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}
 .fitbar{height:5px;border-radius:3px;background:var(--line);overflow:hidden}.fitbar i{display:block;height:100%;border-radius:3px}
 label.wall{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
 label.wall .in{width:84px;padding:10px 8px;text-align:center}
-.modcard{margin-top:12px;border-color:var(--acc);box-shadow:0 4px 18px rgba(47,93,80,.12)}
-.modcard .x{width:32px;height:32px;border-radius:50%;border:0;background:var(--bg);font-size:20px;color:var(--muted)}
+.modcard{margin-top:12px;border-color:var(--acc);box-shadow:0 10px 26px -12px rgba(20,24,38,.25)}
+.modcard .x{width:32px;height:32px;border-radius:50%;border:0;background:var(--soft);font-size:20px;color:var(--muted)}
 .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .btn:disabled{opacity:.4}
-.note{margin-top:10px;background:#fbf4e6;border-radius:8px;padding:8px 10px;font-size:13px;color:#7a5a20}
+.note{margin-top:10px;background:var(--warn-soft);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--warn-ink)}
 .lib{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .lib button{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 6px 9px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;line-height:1.2;text-align:center}
 .lib button:active{background:var(--bg)}
@@ -199,7 +230,7 @@ label.wall .in{width:72px}
 .thm{display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}.thm svg{width:100%;height:100%}
 .stage .set>div>svg{width:100%;height:auto;display:block}
 .thm{max-width:100%}
-.v3d{width:100%;aspect-ratio:1/.82;border-radius:10px;overflow:hidden;background:#efe9df;touch-action:none}
+.v3d{width:100%;aspect-ratio:1/.82;border-radius:10px;overflow:hidden;background:var(--soft);touch-action:none}
 .scheme.full .v3d{aspect-ratio:auto;height:100%;min-height:60vh}
 .seg button{padding:7px 9px}
 
@@ -212,31 +243,31 @@ label.wall .in{width:72px}
   main{padding:8px 40px 48px}
   #view{max-width:var(--col);margin:0 auto}
   body[data-page=build] #view{max-width:1480px}
-  .bar{padding:16px 40px 12px;min-height:64px;background:rgba(246,242,236,.92);backdrop-filter:blur(8px)}
+  .bar{padding:16px 40px 12px;min-height:64px;background:rgba(243,244,248,.86)}
   .bar .logo{visibility:hidden}
   body[data-page=build] .bar{position:static;min-height:0;padding:14px 40px 0;justify-content:flex-end}
 
   /* меню слева */
-  .tabs{display:flex!important;top:0;bottom:0;left:0;transform:none;width:var(--side);max-width:none;flex-direction:column;align-items:stretch;gap:2px;padding:22px 14px;border-top:0;border-right:1px solid var(--line);background:#fbf8f3}
+  .tabs{display:flex!important;top:0;bottom:0;left:0;transform:none;width:var(--side);max-width:none;flex-direction:column;align-items:stretch;gap:2px;padding:22px 14px;border-top:0;border-right:1px solid var(--line);background:#fff}
   .tabs .side-logo{flex:none;display:block;font-weight:700;font-size:20px;letter-spacing:-.2px;padding:0 12px 22px;color:var(--text)}
   .tabs .side-logo span{color:var(--acc)}
-  .tabs a:not(.side-logo){flex:none;flex-direction:row;gap:12px;font-size:15px;padding:10px 12px;border-radius:10px;color:var(--text)}
+  .tabs a:not(.side-logo){flex:none;flex-direction:row;align-items:center;gap:12px;font-size:15px;padding:10px 12px;border-radius:12px;color:var(--text)}
   .tabs a:not(.side-logo):hover{background:var(--soft)}
   .tabs a.on{background:var(--acc-soft);color:var(--acc)}
   .tabs svg{width:22px;height:22px}
   .tabs .cnt{position:static;margin-left:auto;align-self:center}
 
   /* наведение мышью */
-  .btn:hover{border-color:var(--text)} .btn.main:hover{background:#264d42}
-  .chip:hover{border-color:var(--text)} .chip.on:hover{border-color:var(--text)}
+  .btn:hover{border-color:var(--faint)} .btn.main:hover{background:var(--acc-2);border-color:var(--acc-2)}
+  .chip:hover{border-color:var(--faint)} .chip.on:hover{border-color:var(--acc-2)}
   .li:hover{background:var(--soft);margin:0 -14px;padding-left:14px;padding-right:14px}
-  .lib button:hover{border-color:var(--acc);background:#fbfdfc}
+  .lib button:hover{border-color:var(--acc);background:var(--acc-soft)}
   .model:hover,.opt:hover{border-color:var(--line2)}
   .sw:hover{transform:scale(1.06)}
 
   /* окна снизу — по центру, как обычные диалоги */
   .mask{align-items:center}
-  .sh{border-radius:18px;max-width:560px;max-height:84vh;padding:12px 24px 24px;box-shadow:0 20px 60px rgba(30,20,10,.25)}
+  .sh{border-radius:24px;max-width:560px;max-height:84vh;padding:14px 26px 26px;box-shadow:var(--sh2)}
   .sh .grab{display:none}
   .toast{bottom:36px;left:calc(var(--side) + (100vw - var(--side)) / 2)}
   .total,.composer{left:calc(var(--side) + (100vw - var(--side)) / 2);max-width:var(--col);border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;bottom:0}
@@ -247,7 +278,7 @@ label.wall .in{width:72px}
   .bld{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:28px;align-items:start}
   .bld-l{position:sticky;top:16px}
   .bld-l .kinds{flex-wrap:wrap}
-  .bld-r{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;background:#fbf8f3;border:1px solid var(--line);border-radius:16px;padding:4px 18px 0;scrollbar-width:thin}
+  .bld-r{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 18px 0;scrollbar-width:thin}
   .bld-r .sec:first-child{margin-top:14px}
   .bld-r .modcard{margin:14px 0 4px}
   .bld-r .modcard .chips{flex-wrap:wrap}
@@ -294,16 +325,16 @@ label.wall .in{width:72px}
 @media (min-width:1000px){.texgrid{grid-template-columns:repeat(4,1fr)}}
 
 /* примерка на фото */
-.tryon{position:fixed;inset:0;z-index:60;background:#1d1a17;display:flex;flex-direction:column;color:#fff}
+.tryon{position:fixed;inset:0;z-index:60;background:#12141c;display:flex;flex-direction:column;color:#fff}
 .trybar{display:flex;align-items:center;gap:8px;padding:12px 14px}
 .trybar .btn:not(.main){background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff}
 .trystage{position:relative;flex:1;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none}
 .trystage img{max-width:100%;max-height:100%;display:block;user-select:none;pointer-events:none}
 .trybox{position:absolute;transform:translate(-50%,-50%);cursor:grab;touch-action:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
 .trybox svg{width:100%;height:auto;display:block}
-.trytools{padding:10px 16px calc(14px + env(safe-area-inset-bottom));display:grid;gap:8px;background:#26221e}
-.trytools label{display:flex;align-items:center;gap:12px;font-size:14px}.trytools input{flex:1;accent-color:#7fb3a3}
-.trytools .hint{color:#b9b0a5}
+.trytools{padding:10px 16px calc(14px + env(safe-area-inset-bottom));display:grid;gap:8px;background:#1b1e29}
+.trytools label{display:flex;align-items:center;gap:12px;font-size:14px}.trytools input{flex:1;accent-color:var(--acc)}
+.trytools .hint{color:#a3a9b8}
 @media (min-width:1000px){.tryon{left:var(--side)}}
 .trystage{min-height:0}
 .trybar b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -311,9 +342,10 @@ label.wall .in{width:72px}
 
 /* детали и раскрой */
 .ptitle{font-size:18px;margin:2px 2px 10px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-bottom:12px}
-.kpis>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.kpis b{display:block;font-size:20px}.kpis span{font-size:12.5px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.kpis>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--sh);min-width:0}
+.kpis>div:last-child:nth-child(odd){grid-column:span 2}
+.kpis b{display:block;font-size:20px;font-weight:700;letter-spacing:-.3px}.kpis span{font-size:12.5px;color:var(--muted)}
 .ptab{padding:4px 12px;overflow-x:auto}
 .ptab table{width:100%;border-collapse:collapse;font-size:14px}
 .ptab th{font-weight:500;color:var(--muted);font-size:12.5px;text-align:left;padding:6px 6px 6px 0;border-bottom:1px solid var(--line)}
@@ -328,7 +360,7 @@ label.wall .in{width:72px}
 .sw.same.on::after{border-radius:20px}
 .svgwrap g.m[data-row]{cursor:grab;touch-action:none}
 .svgwrap svg.dragmode g.m{transition:transform .15s ease}
-.svgwrap svg.dragmode g.m.dragging{transition:none;cursor:grabbing;opacity:.92;filter:drop-shadow(0 18px 18px rgba(40,30,20,.35))}
+.svgwrap svg.dragmode g.m.dragging{transition:none;cursor:grabbing;opacity:.92;filter:drop-shadow(0 18px 18px rgba(20,24,38,.3))}
 
 /* форма кухни, стены, инструменты */
 .chips.shapes{margin-top:-2px;margin-bottom:10px}
@@ -338,8 +370,8 @@ label.wall .in{width:72px}
 .chips.tools{margin:10px 0 0;padding:2px 0 4px;flex-wrap:wrap;overflow:visible}
 .chips.tools .chip{font-size:13px}
 /* советы мастера */
-.tips{margin-top:10px;border-color:#ecd9b8;background:#fdf8ef}
-.tips.ok{border-color:#cfe0d4;background:#f3f8f4}
+.tips{margin-top:10px;border-color:#f5dfb8;background:var(--warn-soft)}
+.tips.ok{border-color:#cdebd6;background:var(--ok-soft)}
 .tips .tip{font-size:14px;padding:6px 0 0 18px;position:relative;line-height:1.35}
 .tips .tip:before{content:"";position:absolute;left:4px;top:13px;width:6px;height:6px;border-radius:50%;background:var(--warn)}
 /* окна и трубы */
@@ -356,7 +388,7 @@ label.wall .in{width:72px}
 .tpls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .tpl{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px;text-align:left;display:flex;flex-direction:column;gap:3px}
 .tpl:hover{border-color:var(--acc)}
-.tpl .tp,.cmpc .tp{background:#f3eee6;border-radius:8px;padding:4px;margin-bottom:4px}
+.tpl .tp,.cmpc .tp{background:var(--soft);border-radius:8px;padding:4px;margin-bottom:4px}
 .tpl b{font-size:14px;font-weight:500}
 .cmp{display:flex;gap:10px;overflow-x:auto;margin:12px -4px 0;padding:0 4px 6px;scroll-snap-type:x mandatory}
 .cmpc{flex:0 0 min(260px,78%);border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);scroll-snap-align:start}
@@ -369,7 +401,7 @@ label.wall .in{width:72px}
 .opt.on{border-color:var(--acc);background:var(--acc-soft)}
 .qz-sw{width:30px;height:30px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.1)}
 /* оплата частями */
-.paycard{margin-top:10px;padding:12px;border-radius:12px;background:var(--acc-soft);border:1px solid #cfe0d8}
+.paycard{margin-top:10px;padding:12px;border-radius:12px;background:var(--acc-soft);border:1px solid transparent}
 .wallcap{font-size:13px;color:var(--muted);margin:14px 0 4px}
 @media (min-width:1000px){.tpls{grid-template-columns:1fr 1fr 1fr}}
 
@@ -387,6 +419,310 @@ label.wall .in{width:72px}
 /* карточка модуля на телефоне: не прячется под шапкой и нижней панелью цены */
 #modcard{scroll-margin-top:68px;scroll-margin-bottom:150px}
 
+/* ===== кабинет мебельщика (crm.js, crm2.js) ===== */
+.nw{white-space:nowrap}
+.kpname{resize:none;line-height:1.35}
+.ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.tabs a.wide,.tabs a.side-plan{display:none}
+.iconbtn .dot{position:absolute;top:-4px;right:-4px;background:var(--bad);color:#fff;font-size:10px;font-weight:700;border-radius:10px;padding:0 5px;line-height:16px}
+.iconbtn svg{width:20px;height:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips.wrap{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
+.note.trial{display:block;margin:0 0 12px;background:var(--acc-soft);color:var(--acc-ink);font-weight:500}
+button.li{width:100%;background:none;border:0;text-align:left;color:inherit;font:inherit}
+.list>*+button.li{border-top:1px solid var(--line)}
+.okc{color:var(--ok-ink)!important}.badc{color:var(--bad-ink)!important}
+/* шапка страницы */
+.phead{display:flex;align-items:flex-end;gap:12px;margin:2px 2px 14px}
+.phead h1{font-size:28px;font-weight:700;letter-spacing:-.6px;line-height:1.1}
+.phead .hint{margin-top:5px;font-size:14px}
+.phead.sub{align-items:center;margin:0 2px 12px}
+.phead .btn{flex:none}
+/* поиск */
+.search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;height:48px;box-shadow:var(--sh);transition:border-color .15s,box-shadow .15s}
+.search:focus-within{border-color:var(--acc);box-shadow:0 0 0 4px var(--acc-soft)}
+.search svg{width:20px;height:20px;color:var(--faint);flex:none}
+.search input{flex:1;min-width:0;height:100%;border:0;outline:none;background:none;font-size:16px}
+/* цифры сверху */
+.kpi3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.kpi{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 10px;min-width:0;box-shadow:var(--sh);color:inherit;transition:border-color .15s,box-shadow .15s,transform .15s}
+.kl{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden}
+.kl i{width:8px;height:8px;border-radius:50%;flex:none}
+.kpi b{display:block;font-size:16px;font-weight:700;letter-spacing:-.3px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* «Ближайшее» */
+.today{margin-top:12px;padding:14px 14px 6px}
+.tdi{display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;color:inherit;font:inherit}
+.today>.row+.tdi{margin-top:8px}
+.tdi .ti{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;background:var(--acc-soft);color:var(--acc)}
+.tdi .ti svg{width:19px;height:19px}
+.tdi.meas .ti{background:#e0f6fa;color:#0891b2}
+.tdi.warn .ti{background:var(--warn-soft);color:var(--warn)}
+.tdi.bad .ti{background:var(--bad-soft);color:var(--bad)}
+.tdi.none .ti{background:var(--soft);color:var(--muted)}
+.tdi .t{display:block;font-weight:600;font-size:15px}
+.tdi .s{display:block;font-size:13px;color:var(--muted)}
+.tdi.bad .t{color:var(--bad-ink)}
+.tdi>svg{width:18px;height:18px;color:var(--faint);flex:none}
+/* быстрый старт */
+.ob{margin:0 0 12px}
+.obbar{height:6px;border-radius:4px;background:var(--soft);margin:10px 0 4px;overflow:hidden}
+.obbar i{display:block;height:100%;border-radius:4px;background:var(--acc)}
+.obi{display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;color:inherit;font:inherit}
+.obl .obi:first-child{border-top:0}
+.obi .ck{width:24px;height:24px;border-radius:50%;border:2px solid var(--line2);flex:none;display:grid;place-items:center}
+.obi.done .ck{background:var(--ok);border-color:var(--ok);color:#fff}
+.obi .ck svg{width:14px;height:14px;stroke-width:3}
+.obi .t{display:block;font-weight:600;font-size:14.5px}
+.obi .s{display:block;font-size:12.5px;color:var(--muted)}
+.obi.done .t{color:var(--muted);font-weight:500;text-decoration:line-through}
+.obi.next .ck{border-color:var(--acc);box-shadow:0 0 0 4px var(--acc-soft)}
+.obi>svg{width:18px;height:18px;color:var(--faint);flex:none}
+.hw{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.sh h3+.hw{border-top:0}
+/* воронка заказов */
+.vtabs{display:flex;align-items:center;gap:8px;margin-top:18px}
+.vtabs .btn.link{margin-left:auto;color:var(--muted)}
+.vtabs .btn.link svg{width:20px;height:20px}
+.wtxt{display:none}
+.kb{display:flex;gap:10px;overflow-x:auto;margin:12px -16px 0;padding:2px 16px 12px;scroll-snap-type:x mandatory;scroll-padding:0 16px}
+.kbcol{flex:none;width:82%;max-width:320px;scroll-snap-align:start;background:var(--soft2);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:16px;padding:10px;align-self:flex-start}
+.kbh{display:flex;align-items:center;gap:8px;padding:2px 2px 0}
+.kbh b{flex:1;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kbn{font-size:12px;font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--muted)}
+.kbs{font-size:12px;color:var(--muted);margin:2px 2px 0 17px}
+.kbc{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-top:8px;font-size:14px;box-shadow:var(--sh);transition:border-color .15s,box-shadow .15s,transform .15s}
+.kbc .row{gap:6px}
+.kbm{font-size:12.5px;color:var(--muted);margin-top:1px}
+.kbf{margin-top:8px}
+.kbe{color:var(--faint);font-size:13px;text-align:center;padding:16px 0;margin-top:8px;border:1px dashed var(--line2);border-radius:12px}
+.kbcol .btn.link{font-size:13px;margin-top:6px}
+.due{font-size:12px;color:var(--muted);white-space:nowrap}
+.due.warn{color:var(--warn-ink);font-weight:600}
+.due.bad{color:var(--bad-ink);font-weight:600}
+.avs{display:inline-flex;flex:none}
+.avs .ava{border:2px solid var(--card);margin-left:-6px;font-weight:600}
+.avs .ava:first-child{margin-left:0}
+.olist{margin-top:10px}
+.basis{display:flex;gap:12px;align-items:flex-start;margin-top:16px;background:var(--soft2)}
+.basis .hint{margin:3px 0 10px}
+/* карточка заказа */
+.ohead{padding:16px}
+.otitle{font-size:21px;font-weight:700;letter-spacing:-.4px;line-height:1.2;margin-bottom:2px}
+.qa{display:flex;gap:8px;margin-top:14px}
+.qai{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;border-radius:14px;background:var(--acc-soft);color:var(--acc-ink);font-size:12.5px;font-weight:600;text-align:center;white-space:nowrap}
+.qai svg{width:22px;height:22px;color:var(--acc)}
+.stagecard{margin-top:12px;background:var(--card);background:color-mix(in srgb,var(--c) 5%,#fff);border-color:var(--line);border-color:color-mix(in srgb,var(--c) 22%,#fff)}
+.stt{font-size:20px;font-weight:700;letter-spacing:-.3px;margin-top:4px;color:color-mix(in srgb,var(--c) 70%,#141826)}
+.segbar{display:flex;gap:4px;margin:14px 0}
+.segbar i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.segbar i.on{background:var(--c)}
+.stagecard .btn.main{background:var(--c);border-color:var(--c);box-shadow:0 6px 16px -8px var(--c)}
+.allst{margin-top:10px}
+.allst summary{cursor:pointer;list-style:none;font-size:14px;font-weight:600;color:var(--muted);padding:4px 0}
+.allst summary::-webkit-details-marker{display:none}
+.allst summary::after{content:" ▾"}
+.allst[open] summary::after{content:" ▴"}
+.allst .steps{margin:6px 0 4px}
+.allst .stp{cursor:pointer}
+.stagecard .stp.cur .n{background:var(--c);border-color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 20%,#fff)}
+.tmr{display:flex;align-items:center;gap:12px;padding:4px 0}
+.tmr+.tmr{border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
+.tmr b{font-size:15px}
+.docs{display:grid;gap:8px}
+.doc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--muted);font:inherit;box-shadow:var(--sh);transition:border-color .15s,box-shadow .15s,transform .15s}
+.doc b{color:var(--text);font-size:15px}
+.doc>svg{width:18px;height:18px;color:var(--faint);flex:none}
+.hist{margin-top:14px}
+.hist summary{cursor:pointer;padding:6px 2px}
+.hist .row{align-items:flex-start;font-size:13.5px;padding:6px 2px;border-top:1px solid var(--line)}
+/* деньги в заказе */
+.m3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.m3 span{display:block;font-size:12.5px;font-weight:500;color:var(--muted)}
+.m3 b{display:block;font-size:16px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m3b{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.pbar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;margin-top:12px}
+.pbar i{display:block;height:100%;border-radius:4px;background:var(--ok)}
+.ops{margin-top:12px;border-top:1px solid var(--line)}
+.op{display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;color:inherit;font:inherit}
+.op:last-child{border-bottom:0}
+.op .sp{min-width:0}
+.op .t{display:block;font-weight:600;font-size:14.5px}
+.op .s{display:block;font-size:12.5px;color:var(--muted)}
+.op b{white-space:nowrap;font-size:15px}
+.opi{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none}
+.opi svg{width:18px;height:18px}
+.opi.pay{background:var(--ok-soft);color:var(--ok)}
+.opi.exp{background:#fff1e7;color:#ea580c}
+.card.opsl{margin-top:0;padding:2px 16px}
+.lockc{display:flex;gap:12px;align-items:flex-start}
+.lockc .hint{margin-top:2px}
+.lockc .btn{flex:none}
+.lockbig{text-align:center;padding:26px 18px}
+.lockbig .fi{margin:0 auto 12px;width:56px;height:56px;border-radius:16px}
+.lockbig .fi svg{width:28px;height:28px}
+.lockbig h3{font-size:20px;margin-bottom:6px}
+.lockbig .featl{list-style:none;text-align:left;margin:14px 0 16px}
+.lockbig .featl li{display:flex;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
+.lockbig .featl b{color:var(--ok)}
+/* страница «Деньги» */
+.mk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.mkc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;min-width:0;box-shadow:var(--sh)}
+.mkc b{display:block;font-size:17px;font-weight:700;letter-spacing:-.3px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mkc small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mkc.hl{background:linear-gradient(150deg,var(--acc),var(--acc-2));border-color:transparent;color:#fff}
+.mkc.hl .kl,.mkc.hl small{color:rgba(255,255,255,.8)}
+.mkc.hl .kl i{background:#fff!important}
+.mkc.hl b.badc{color:#ffd9d9!important}
+.debt .li{gap:10px}
+.debt .li>a{min-width:0}
+.debt .amt{white-space:nowrap;font-size:15px;color:var(--bad-ink)}
+.iconbtn.wa{color:#16a34a;border-color:#cdebd6;background:#effaf2}
+.catl{display:grid;gap:12px}
+.ci .row{font-size:14px}
+.ci .row span{display:flex;align-items:center;gap:8px}
+.ci .row i{width:10px;height:10px;border-radius:3px;flex:none}
+.cb{height:6px;border-radius:3px;background:var(--soft);margin-top:6px;overflow:hidden}
+.cb i{display:block;height:100%;border-radius:3px}
+.mtab tr[onclick]{cursor:pointer}
+.mtab td b{font-weight:600}
+.exportc{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+/* свои этапы */
+.stl{padding:4px 14px}
+.sti{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.sti:first-child{border-top:0}
+.stn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:13px;font-weight:700;background:var(--soft);background:color-mix(in srgb,var(--c) 15%,#fff);color:var(--c)}
+.stx{display:flex;flex-direction:column;align-items:flex-start;min-width:0;background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit}
+.stx b{font-size:15px}
+.stx .s{font-size:12.5px;color:var(--muted)}
+.stb{display:flex;gap:6px;flex:none}
+.stb .iconbtn{width:34px;height:34px;border-radius:10px}
+.stb .iconbtn svg{width:17px;height:17px}
+.lk{font-size:12px;color:var(--faint);flex:none}
+/* быстрая цена */
+.qgrid{display:grid;gap:12px}
+.qform .size{grid-template-columns:1fr 14px 1fr 60px 34px}
+.qform .size>span{color:var(--muted);text-align:center}
+.qform .iconbtn{width:34px;height:34px;font-size:18px}
+.qtot{font-size:34px;font-weight:700;letter-spacing:-1px;color:var(--acc-ink);margin:2px 0 6px}
+.qls{border-top:1px solid var(--line);margin:8px 0 14px}
+.ql{display:flex;gap:8px;font-size:14px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ql span{color:var(--muted)}
+/* «Ещё» */
+.cocard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit}
+.cocard .colo{width:48px;height:48px}
+.plancard{display:flex;align-items:center;gap:12px;margin-top:10px;padding:16px;border-radius:var(--r);background:linear-gradient(135deg,var(--acc),var(--acc-2));color:#fff;box-shadow:0 12px 26px -16px var(--acc)}
+.plancard span{display:block;font-size:12.5px;color:rgba(255,255,255,.78)}
+.plancard b{display:block;font-size:19px;font-weight:700}
+.plancard small{display:block;font-size:13px;color:rgba(255,255,255,.88)}
+.plancard .pbtn{display:inline-flex;align-items:center;gap:2px;flex:none;background:rgba(255,255,255,.18);border-radius:999px;padding:7px 10px 7px 14px;font-size:14px;font-weight:600;color:#fff}
+.plancard .pbtn svg{width:16px;height:16px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;font:inherit;color:inherit;box-shadow:var(--sh);transition:border-color .15s,box-shadow .15s,transform .15s}
+.tile i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:8px;background:var(--soft);background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c)}
+.tile i svg{width:22px;height:22px}
+.tile b{font-size:15px}
+.tile span{max-width:100%;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile em{position:absolute;top:12px;right:12px;font-style:normal;background:var(--bad);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px}
+.themes{display:flex;flex-wrap:wrap;gap:8px}
+.thm-sw{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px 6px 6px;font:inherit;font-size:14px;font-weight:500;color:inherit}
+.thm-sw i{width:24px;height:24px;border-radius:50%;background:var(--c);display:grid;place-items:center;color:#fff}
+.thm-sw i svg{width:14px;height:14px;stroke-width:3}
+.thm-sw.on{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.lic{width:36px;height:36px;border-radius:11px;background:var(--soft);display:grid;place-items:center;flex:none;color:var(--muted)}
+.lic svg{width:19px;height:19px}
+/* КП */
+.kpl{margin-top:8px;padding:10px 12px}
+.kpl .x{width:36px;height:36px;border-radius:50%;border:0;background:var(--soft);font-size:20px;color:var(--muted);flex:none}
+.kpn{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;margin-top:8px}
+.kpn label span,.kpc label span{display:block;font-size:12px;color:var(--muted);margin-bottom:3px}
+.kpsum{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px}
+.kpc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kvc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kvc span{display:block}
+/* команда и выбор в окнах */
+.member{display:flex;gap:12px;align-items:center;width:100%;color:inherit;font:inherit;text-align:left}
+.member .nx{font-size:13px;color:var(--acc);margin-top:3px}
+.opt.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc-soft)}
+.opt .ck{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line2);flex:none}
+.opt.on .ck{background:var(--acc);border-color:var(--acc);box-shadow:inset 0 0 0 4px #fff}
+.opt>svg{width:18px;height:18px;color:var(--faint);flex:none}
+/* тарифы */
+.plans3{display:grid;gap:12px}
+.plans3 .plan{margin:0}
+.plan{border-radius:20px;padding:18px;box-shadow:var(--sh)}
+.plan.hit{border:2px solid var(--acc)}
+.plan .pr{letter-spacing:-.5px}
+.plan .pr small{font-size:14px;font-weight:500;color:var(--muted)}
+.plan .featl{margin:10px 0 14px}
+.plan .featl li{display:flex;gap:8px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line)}
+.plan .featl li::before{display:none}
+.plan .featl li b{color:var(--text);white-space:nowrap}
+.plan .featl li.no{opacity:.5}
+/* первый экран */
+.hero{position:relative;overflow:hidden;margin-top:4px;padding:24px 20px 20px;border-radius:24px;background:linear-gradient(150deg,var(--acc),var(--acc-2));color:#fff;box-shadow:0 20px 40px -24px var(--acc)}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+.hero .pill{display:inline-block;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.16);border-radius:999px;padding:5px 11px}
+.hero h2{font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.5px;margin:14px 0 10px}
+.hero p{color:rgba(255,255,255,.86);font-size:15.5px}
+.hero .btn.main{width:100%;margin-top:18px;background:#fff;border-color:#fff;color:var(--acc-ink);box-shadow:none}
+.hero .hint{color:rgba(255,255,255,.75);font-size:12.5px;text-align:center;margin-top:10px}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 4px}
+.feat{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--sh)}
+.feat b{font-size:15px}
+.feat .hint{font-size:12.5px;margin-top:2px}
+.colo{width:44px;height:44px;border-radius:12px;object-fit:contain;background:#fff;border:1px solid var(--line);flex:none}
+@media (min-width:600px){.wtxt{display:inline}}
+
+/* ===== компьютер ===== */
+@media (min-width:1000px){
+  :root{--side:248px}
+  .tabs{background:#fff;padding:20px 14px}
+  .tabs .side-logo{display:flex;flex-direction:row;align-items:center;gap:0;white-space:nowrap;order:0;font-size:19px;padding:0 10px 20px}
+  .tabs a svg{padding:0;background:none!important;box-shadow:none!important;width:22px;height:22px}
+  .tabs a:not(.side-logo){order:2;font-weight:500}
+  .tabs a.on{background:var(--acc-soft);color:var(--acc-ink);font-weight:600}
+  .tabs a.on svg{color:var(--acc)}
+  .tabs a.wide{display:flex}
+  .tabs a.fab{order:1;justify-content:center;margin:0 0 14px;background:var(--acc);color:#fff;font-weight:600;box-shadow:0 8px 20px -10px var(--acc)}
+  .tabs a.fab svg{color:#fff}
+  .tabs a.fab:hover{background:var(--acc-2)}
+  .tabs a.side-plan{display:flex;order:3;margin-top:auto;flex-direction:column;align-items:flex-start;gap:0;padding:12px 14px;border-radius:14px;background:var(--soft2);border:1px solid var(--line)}
+  .tabs a.side-plan b{font-size:14px;color:var(--text)}
+  .tabs a.side-plan span{font-size:12.5px;color:var(--muted)}
+  body:not([data-page=welcome]):not([data-page=kv]) .bar:not(:has(.back)){min-height:24px;padding-top:0;padding-bottom:0}
+  body[data-page=orders] #view{max-width:1480px}
+  body[data-page=money] #view,body[data-page=more] #view,body[data-page=plans] #view,body[data-page=quick] #view{max-width:1120px}
+  body[data-page=order] #view{max-width:1180px}
+  .phead h1{font-size:32px}
+  .ord2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:start}
+  .ocol>.sec:first-child{margin-top:0}
+  .money2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+  .qgrid{grid-template-columns:minmax(0,1fr) 380px;align-items:start}
+  .qres{position:sticky;top:40px}
+  .kb{margin:12px 0 0;padding:2px 0 12px}
+  .kbcol{width:264px}
+  .kpi b{font-size:22px}.kpi{padding:14px 16px}.kl{gap:6px;font-size:13px}
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.kpis>div:last-child:nth-child(odd){grid-column:auto}
+  .mk{gap:12px}.mkc{padding:16px}.mkc b{font-size:24px}
+  .tiles{grid-template-columns:repeat(4,1fr)}
+  .plans3{grid-template-columns:repeat(3,1fr);align-items:stretch}
+  .plans3 .plan{display:flex;flex-direction:column}
+  .plans3 .plan .btn{margin-top:auto}
+  .feats{grid-template-columns:repeat(3,1fr)}
+  .hero{padding:44px 40px 36px}
+  .hero h2{font-size:42px;max-width:760px}
+  .hero p{font-size:17px;max-width:680px}
+  .hero .btn.main{width:auto}
+  .hero .hint{text-align:left}
+  .chatb{display:none}
+  .kbc:hover,.tile:hover,.doc:hover,.kpi:hover,.opt:hover{border-color:var(--line2);box-shadow:0 8px 20px -10px rgba(20,24,38,.22);transform:translateY(-1px)}
+  .tile:hover i,.doc:hover .fi{filter:saturate(1.2)}
+  body[data-page=welcome] .tabs,body[data-page=kv] .tabs{display:none!important}
+  body[data-page=welcome] .shell,body[data-page=kv] .shell{padding-left:0}
+  body[data-page=welcome] .bar .logo{visibility:visible}
+}
+
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
@@ -399,7 +735,7 @@ label.wall .in{width:72px}
 <div id="sheet"></div>
 <script>
 // Справочники и демо-данные. Всё, что тут лежит, потом приедет с сервера.
-const BRAND = { name: 'Фасады', dot: '.Онлайн' };
+const BRAND = { name: 'Кромка', dot: '' };
 
 const TYPES = ['Фрезерованные', 'Сборные', 'С молдингом', 'Шпросы', 'Жалюзи и ротанг', 'Гладкие', 'Радиусные'];
 const MODELS = [
@@ -602,14 +938,17 @@ function bar(title, back) {
     ? `<button class="back" onclick="${back === true ? 'history.back()' : `location.hash='${back}'`}">${I.back}</button><h1>${title}</h1>`
     : `<div class="logo">${BRAND.name}<span>${BRAND.dot}</span></div>${title || ''}`;
 }
+// экраны и вкладки, которые добавляют файлы ниже (crm.js)
+const VIEWS = {}, VIEW_TAB = {};
 function route() {
   const [r, id] = decodeURIComponent(location.hash.slice(1)).split('/');
   closeSheet();
   $('#tabs').style.display = '';
   const views = { build: vBuild, projects: vProjects, project: () => vProject(id), chats: vChats, chat: () => vChat(id), market: vMarket, maker: () => vMaker(id), me: vMe, plans: vPlans, orders: vOrders, order: () => vOrder(id), price: vPrice, s: () => vShared(id), parts: () => vParts(id) };
   const def = !S.welcomed ? vWelcome : S.role === 'pro' ? vOrders : vBuild;
-  const fn = views[r] || def;
-  const tabKey = { project: 'projects', chat: 'chats', maker: 'market', plans: 'me', price: 'me', order: 'orders', parts: S.role === 'pro' ? 'orders' : 'build' }[r] || r || (S.role === 'pro' ? 'orders' : 'build');
+  const fn = VIEWS[r] ? v => VIEWS[r](v, id) : views[r] || def;
+  const vt = typeof VIEW_TAB[r] === 'function' ? VIEW_TAB[r]() : VIEW_TAB[r];
+  const tabKey = vt || { project: 'projects', chat: 'chats', maker: 'market', plans: 'me', price: 'me', order: 'orders', parts: S.role === 'pro' ? 'orders' : 'build' }[r] || r || (S.role === 'pro' ? 'orders' : 'build');
   tabs(tabKey);
   document.body.dataset.page = r || (S.role === 'pro' ? 'orders' : S.welcomed ? 'build' : 'welcome');
   const same = window._lastHash === location.hash, y = window.scrollY;
@@ -732,7 +1071,7 @@ function sendTo(pid, mid) {
 function stageTag(p) {
   if (p.stage < 0) return '<span class="tag">Черновик</span>';
   if (p.stage === 0) return '<span class="tag warn">Ждёт ответа</span>';
-  if (p.stage === 6) return '<span class="tag ok">Готово</span>';
+  if (p.stage >= stagesOf(p).length - 1) return '<span class="tag ok">Готово</span>';
   return `<span class="tag acc">${stagesOf(p)[p.stage].t}</span>`;
 }
 function vProjects(v) {
@@ -762,7 +1101,7 @@ function vProject(id) {
   </div>
   ${p.stage >= 0 ? `
   <div class="sec"><h2>Заказ ${p.order}</h2><span class="hint">${m ? esc(m.name) : ''}</span></div>
-  <div class="card"><div class="bar2" style="margin-bottom:12px"><i style="width:${(p.stage + 1) / 7 * 100}%"></i></div>
+  <div class="card"><div class="bar2" style="margin-bottom:12px"><i style="width:${(p.stage + 1) / stagesOf(p).length * 100}%"></i></div>
     <div class="steps">${stagesOf(p).map((s, i) => `<div class="stp ${i < p.stage ? 'done' : i === p.stage ? 'cur' : 'todo'}"><div class="n">${i < p.stage ? '✓' : i + 1}</div><div><div class="t">${s.t}</div>${i === p.stage ? `<div class="d">${s.d}</div>` : ''}</div></div>`).join('')}</div></div>
   ${chat ? `<a class="btn main block" style="margin-top:12px" href="#chat/${chat.id}">Написать производителю</a>` : ''}`
   : `
@@ -2556,7 +2895,8 @@ function vParts(id) {
   let body = '';
   if (PARTS_TAB === 'list') {
     const mods = [...new Set(parts.map(p => p.mod))];
-    body = `${src.imported ? '<div class="note" style="margin-bottom:10px">Детали загружены из файла. Проверьте, что размеры прочитались правильно.</div>' : '<p class="hint" style="margin:0 2px 10px">Типовая сборка: ЛДСП 16 мм, задняя стенка ХДФ, ящики под стандартные направляющие. Размеры под свою фурнитуру проверьте перед распилом.</p>'}
+    body = `${S.role === 'pro' ? `<button class="btn sm soft" style="margin:0 0 12px" onclick="labelsSheet(${id ? `'${id}'` : 'null'})">${I.qr} QR-бирки на детали</button>` : ''}
+    ${src.imported ? '<div class="note" style="margin-bottom:10px">Детали загружены из файла. Проверьте, что размеры прочитались правильно.</div>' : '<p class="hint" style="margin:0 2px 10px">Типовая сборка: ЛДСП 16 мм, задняя стенка ХДФ, ящики под стандартные направляющие. Размеры под свою фурнитуру проверьте перед распилом.</p>'}
     ${mods.map(m => `<div class="sec" style="margin-top:12px"><h2 style="font-size:15px">${esc(m)}</h2></div><div class="card ptab"><table><tr><th>Деталь</th><th>Длина × ширина</th><th>Шт</th><th>Кромка</th></tr>${parts.filter(p => p.mod === m).map(p => `<tr><td>${esc(p.n)}<div class="hint">${esc(p.mat)}${p.note ? ' · ' + esc(p.note) : ''}</div></td><td>${p.L} × ${p.W}</td><td>${p.q}</td><td class="hint">${edgeText(p.e)}</td></tr>`).join('')}</table></div>`).join('')}
     ${fl.length ? `<div class="sec"><h2>Фасады — в цех «Яна»</h2></div><div class="card ptab"><table><tr><th>Высота × ширина</th><th>Шт</th><th>Материал</th></tr>${fl.map(f => `<tr><td>${f.h} × ${f.w}</td><td>${f.q}</td><td class="hint">${esc(f.mat)}</td></tr>`).join('')}</table></div>` : ''}`;
   } else if (PARTS_TAB === 'cut') {
@@ -2571,6 +2911,11 @@ function vParts(id) {
       <p class="hint" style="margin:4px 0 10px">Список деталей с размерами, кромкой и материалом. Такой файл принимают сервисы распила, его можно загрузить в Базис-Раскрой, Cutting или Астра Раскрой через импорт таблицы.</p>
       <div class="row" style="flex-wrap:wrap;gap:8px"><button class="btn main" onclick="exportParts(${id ? `'${id}'` : ''},'xlsx')">Скачать Excel</button><button class="btn" onclick="exportParts(${id ? `'${id}'` : ''},'csv')">Скачать CSV</button></div>
     </div>
+    ${S.role === 'pro' ? `<div class="card" style="margin-top:12px">
+      <b>Бирки с QR для цеха</b>
+      <p class="hint" style="margin:4px 0 10px">На каждую деталь — бирка: заказ, модуль, размер, материал и кромка. Наклейте — и в цеху не перепутают детали.</p>
+      <button class="btn" onclick="labelsSheet(${id ? `'${id}'` : 'null'})">${I.qr} Напечатать бирки</button>
+    </div>` : ''}
     <div class="card" style="margin-top:12px">
       <b>Загрузить ведомость из Базиса</b>
       <p class="hint" style="margin:4px 0 10px">В Базис-Мебельщике выгрузите ведомость деталей в Excel или CSV и загрузите сюда. Мы найдём колонки с названием, длиной, шириной, количеством, материалом и кромкой, построим раскрой и заведём заказ.</p>
@@ -2659,7 +3004,7 @@ function printCut(id) {
 }
 
 </script>
-  <script>
+<script>
 // Комната и удобства конструктора: форма кухни (угловая, П, остров), окна и трубы,
 // подсказки мастера, фартук и подсветка, готовые проекты, подбор, варианты, техника, замер.
 
@@ -3291,15 +3636,17 @@ priceRows = function () { const r = _priceRows2(); r.push({ sec: 'Прочее',
 
 // ---------- этапы заказа мебели ----------
 const SET_STAGES = [
-  { t: 'Заявка принята', d: 'Проверяем проект и считаем точную цену' },
+  { t: 'Новая заявка', d: 'Проверяем проект и считаем точную цену' },
   { t: 'Замер', d: 'Замерщик приедет и проверит стены и трубы' },
+  { t: 'Проект и КП', d: 'Готовим проект и коммерческое предложение' },
   { t: 'Договор и предоплата', d: 'Фиксируем цену и сроки' },
+  { t: 'Закупка', d: 'Заказываем плиту, фурнитуру и фасады' },
   { t: 'Производство', d: 'Режем корпуса, делаем фасады' },
-  { t: 'Упаковка', d: 'Проверили комплектность, упаковали' },
   { t: 'Доставка и монтаж', d: 'Привезём и соберём' },
   { t: 'Готово', d: 'Мебель стоит на месте. Пользуйтесь!' }
 ];
-const stagesOf = p => p && p.kind === 'set' ? SET_STAGES : STAGES;
+// мебель (из конструктора, заказ мебельщика, Базис) — 8 этапов; только фасады — этапы цеха фасадов
+const stagesOf = p => p && (p.kind === 'set' || p.kind === 'order' || p.kind === 'parts') ? SET_STAGES : STAGES;
 
 </script>
 <script>
@@ -3515,8 +3862,1378 @@ vOrder = function (id) {
   if (p && (p.cfg || p.parts)) $('#view .card')?.insertAdjacentHTML('afterend', `<a class="btn block" style="margin-top:12px" href="#parts/${id}">Детали и раскрой${p.parts ? ' · из Базиса' : ''}</a>`);
   if (p && p.cfg) $('#view .card')?.insertAdjacentHTML('afterend', `<div class="scheme" style="margin-top:12px"><div class="row" style="margin-bottom:6px"><b class="sp">Чертёж</b><button class="btn sm" onclick="printKP(PR('${id}').cfg, PR('${id}').name)">PDF</button></div><div class="svgwrap">${renderFront(p.cfg, 'draw')}</div></div>`);
 };
+// route() вызывается в конце crm.js
 
-route();
+</script>
+<script>
+// Кабинет мебельщика — главное в приложении: заказы по этапам, КП, Базис, команда и тарифы.
+// Клиентская часть (конструктор, проекты, ссылка клиенту) остаётся как была.
+// Файл подключается последним: переопределяет экраны производителя и запускает route().
+
+// ---------- мелочи ----------
+const DAYMS = 864e5;
+const ymdOf = ts => { const d = new Date(ts); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const hmOf = ts => new Date(ts).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+const dmyOf = ts => new Date(ts).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+const sodOf = ts => { const d = new Date(ts); d.setHours(0, 0, 0, 0); return d.getTime(); };
+const daysTo = ts => Math.round((sodOf(ts) - sodOf(Date.now())) / DAYMS);
+const inMonth = ts => { const a = new Date(ts), b = new Date(); return a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear(); };
+const toNum = v => { const n = parseFloat(String(v ?? '').replace(/\s/g, '').replace(',', '.')); return isFinite(n) ? n : 0; };
+const telOf = t => 'tel:' + String(t || '').replace(/[^\d+]/g, '');
+function waOf(t, text) {
+  let d = String(t || '').replace(/\D/g, '');
+  if (d.length === 11 && d[0] === '8') d = '7' + d.slice(1);
+  if (d.length === 10) d = '7' + d;
+  return `https://wa.me/${d}?text=${encodeURIComponent(text || '')}`;
+}
+function dayWord(ts) { const d = daysTo(ts); return d === 0 ? 'сегодня' : d === 1 ? 'завтра' : d === -1 ? 'вчера' : dmyOf(ts); }
+// 466 тыс ₽, 1,47 млн ₽ — чтобы большие суммы влезали в карточки
+const rubx = n => (Math.round(n) || 0).toLocaleString('ru-RU') + '\u00a0₽'; // точные суммы для КП
+const r10 = n => Math.round(n / 10) * 10;
+const decComma = t => String(t).replace(/(\d)\.(\d)/g, '$1,$2');
+const short = n => n >= 1e6 ? (n / 1e6).toFixed(2).replace('.', ',').replace(/,?0+$/, '') + ' млн ₽' : n >= 1e4 ? Math.round(n / 1000) + ' тыс ₽' : rub(n);
+
+// иконки нового дизайна: тонкая линия 1.8, скруглённые концы
+const ic = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+Object.assign(I, {
+  kp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M10 18v-6.5h2.6a1.9 1.9 0 0 1 0 3.8H9M9 16.3h4"/></svg>',
+  team: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3.3"/><path d="M3 20c.6-3.4 3-5.3 6-5.3s5.4 1.9 6 5.3"/><circle cx="17" cy="9" r="2.6"/><path d="M16.6 14.3c2.3.3 3.9 1.9 4.4 4.7"/></svg>',
+  more: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>',
+  basis: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 10.5h10M13 4v16M13 14.5h8"/></svg>',
+  plus: ic('<path d="M12 5v14M5 12h14"/>'),
+  money: ic('<circle cx="12" cy="12" r="8.8"/><path d="M10.2 16.8V7.4h3a2.5 2.5 0 0 1 0 5H8.6M8.6 14.6h4.6"/>'),
+  calc: ic('<rect x="5" y="3" width="14" height="18" rx="2.6"/><path d="M8.5 7.2h7M8.6 11h.01M12 11h.01M15.4 11h.01M8.6 14.4h.01M12 14.4h.01M15.4 14.4h.01M8.6 17.8h.01M12 17.8h.01M15.4 17.8h.01"/>'),
+  steps: ic('<circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/><path d="M7.2 12h2.6M14.2 12h2.6"/>'),
+  qr: ic('<rect x="4" y="4" width="6" height="6" rx="1.2"/><rect x="14" y="4" width="6" height="6" rx="1.2"/><rect x="4" y="14" width="6" height="6" rx="1.2"/><path d="M14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM14 20h.01M20 14h.01"/>'),
+  phone: ic('<path d="M6.8 3.8h2.6l1.4 3.9-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 3.9 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.8 6a2 2 0 0 1 2-2.2z"/>'),
+  wa: ic('<path d="M4.6 19.4l1.1-3.5a8 8 0 1 1 3 2.6z"/><path d="M9.4 8.6c.3 2.7 2.3 4.8 5 5.2l1-1.3-1.7-.8-.8.6a4 4 0 0 1-2.1-2.1l.6-.8-.8-1.7z"/>'),
+  link: ic('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
+  palette: ic('<path d="M12 3a9 9 0 0 0 0 18c1.4 0 2-.9 2-1.8 0-1.3-1-1.6-1-2.7 0-1 .8-1.5 1.8-1.5H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><path d="M7.5 11h.01M10.5 7h.01M15 7.5h.01"/>'),
+  search: ic('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>'),
+  chev: ic('<path d="M9.5 6l6 6-6 6"/>'),
+  tag: ic('<path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.5 1.5 0 0 1 0 2.1l-6.2 6.2a1.5 1.5 0 0 1-2.1 0z"/><path d="M8 8h.01"/>'),
+  eye: ic('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>'),
+  check: ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+  lock: ic('<rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>'),
+  up: ic('<path d="M12 19V5M6.5 10.5L12 5l5.5 5.5"/>'),
+  down: ic('<path d="M12 5v14M6.5 13.5L12 19l5.5-5.5"/>'),
+  edit: ic('<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'),
+  clock: ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+  ruler: ic('<path d="M3.5 16.5L16.5 3.5l4 4-13 13z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>'),
+  alert: ic('<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>'),
+  user: ic('<circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-3.8 3.7-6 7.5-6s6.7 2.2 7.5 6"/>'),
+  dl: ic('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>')
+});
+
+// ---------- тарифы ----------
+// [что, значение по тарифу, «скоро» — функция ещё в работе]
+const TIERS = [
+  { id: 'free', n: 'Старт', m: 0, y: 0, note: 'Попробовать и вести первые заказы',
+    lim: { orders: 10, kp: 5, basis: 3, team: 2, qr: 3 },
+    f: [['Заказы в работе', 'до 10'], ['КП в месяц', '5'], ['Базис и QR-бирки', 'по 3 в месяц'], ['Команда', 'вы + 1 человек'], ['Конструктор и быстрая цена', true], ['Деньги: расходы, прибыль, отчёты', false], ['Свои этапы заказа', false], ['Логотип и реквизиты в КП', false], ['Роли и права в команде', false], ['Уведомления клиентам в Telegram', false], ['Конструктор на ваш сайт', false]] },
+  { id: 'master', n: 'Мастер', m: 490, y: 4900, hit: true, note: 'Для мебельщика и небольшой мастерской',
+    lim: { orders: Infinity, kp: Infinity, basis: Infinity, team: 5, qr: Infinity },
+    f: [['Заказы в работе', 'без ограничений'], ['КП в месяц', 'без ограничений'], ['Базис и QR-бирки', 'без ограничений'], ['Команда', 'до 5 человек'], ['Конструктор и быстрая цена', true], ['Деньги: расходы, прибыль, отчёты', true], ['Свои этапы заказа', true], ['Логотип и реквизиты в КП', true], ['Роли и права в команде', false], ['Уведомления клиентам в Telegram', false], ['Конструктор на ваш сайт', false]] },
+  { id: 'shop', n: 'Цех', m: 1490, y: 14900, note: 'Для производства с командой',
+    lim: { orders: Infinity, kp: Infinity, basis: Infinity, team: 25, qr: Infinity },
+    f: [['Заказы в работе', 'без ограничений'], ['КП в месяц', 'без ограничений'], ['Базис и QR-бирки', 'без ограничений'], ['Команда', 'до 25 человек'], ['Конструктор и быстрая цена', true], ['Деньги: расходы, прибыль, отчёты', true], ['Свои этапы заказа', true], ['Логотип и реквизиты в КП', true], ['Роли и права в команде', true, 1], ['Уведомления клиентам в Telegram', true, 1], ['Конструктор на ваш сайт', true, 1]] }
+];
+function planId() {
+  const p = S.plan || 'free';
+  return p !== 'free' && S.planUntil && Date.now() > S.planUntil ? 'free' : p;
+}
+const tier = () => TIERS.find(t => t.id === planId()) || TIERS[0];
+const FEAT = { money: 'master', brand: 'master', stages: 'master', roles: 'shop' };
+const tierIdx = id => TIERS.findIndex(t => t.id === id);
+const can = f => tierIdx(planId()) >= tierIdx(FEAT[f]);
+const trialLeft = () => S.plan !== 'free' && S.planUntil ? Math.max(0, Math.ceil((S.planUntil - Date.now()) / DAYMS)) : 0;
+
+// проверка лимита: true — можно, иначе показываем, на каком тарифе можно
+function gate(kind) {
+  const L = tier().lim[kind];
+  const used = { orders: () => activeOrders().length, kp: () => (S.kps || []).filter(k => inMonth(k.created)).length, basis: () => ((S.usage || {}).basis || []).filter(inMonth).length, qr: () => ((S.usage || {}).qr || []).filter(inMonth).length, team: () => (S.team || []).length }[kind]();
+  if (used < L) return true;
+  upsell(kind); return false;
+}
+function upsell(kind) {
+  const t0 = TIERS[0].lim;
+  const what = {
+    orders: `На тарифе «Старт» можно вести до ${t0.orders} заказов одновременно. Сдайте заказ или перейдите на «Мастер» — там без ограничений.`,
+    kp: `На тарифе «Старт» — ${t0.kp} КП в месяц. На «Мастере» КП без ограничений и с вашим логотипом.`,
+    basis: `На тарифе «Старт» — ${t0.basis} загрузки из Базиса в месяц. На «Мастере» без ограничений.`,
+    qr: `На тарифе «Старт» — ${t0.qr} печати QR-бирок в месяц. На «Мастере» без ограничений.`,
+    team: planId() === 'free' ? 'На тарифе «Старт» в команде вы и ещё 1 человек. На «Мастере» — до 5, в «Цехе» — до 25.' : `На тарифе «${tier().n}» в команде до ${tier().lim.team} человек. В «Цехе» — до 25.`,
+    money: 'Деньги цеха — оплаты, расходы, прибыль по заказам и отчёты в PDF и Excel — на тарифе «Мастер».',
+    stages: 'Свои этапы заказа — на тарифе «Мастер». На «Старте» работают 8 стандартных этапов.',
+    brand: 'Логотип и реквизиты в КП есть на тарифе «Мастер».'
+  }[kind];
+  const next = kind === 'team' && planId() !== 'free' ? 'shop' : 'master', T = TIERS[tierIdx(next)];
+  sheet(`<h3>Нужен тариф побольше</h3><p class="hint">${what}</p>
+  ${!S.trialUsed ? `<button class="btn main block" style="margin-top:14px" onclick="startTrial('${next}')">Попробовать «${T.n}» 14 дней бесплатно</button>`
+    : `<button class="btn main block" style="margin-top:14px" onclick="payDemo('${next}')">Подключить «${T.n}» · ${rub(T.m)} в месяц</button>`}
+  <a class="btn block" style="margin-top:8px" href="#plans">Сравнить тарифы</a>`);
+}
+
+// ---------- цвет приложения ----------
+// [код, название, главный цвет, при нажатии, мягкий фон, тёмный текст]
+const THEMES = [['indigo', 'Индиго', '#4f46e5', '#4338ca', '#eef0ff', '#3730a3'], ['blue', 'Синий', '#2563eb', '#1d4ed8', '#e8f0fe', '#1e40af'], ['green', 'Изумруд', '#059669', '#047857', '#e1f5ee', '#065f46'], ['orange', 'Терракота', '#dc4c0c', '#c2410c', '#fdeee6', '#9a3412'], ['graphite', 'Графит', '#252b3b', '#141826', '#eceef3', '#252b3b']];
+function applyTheme() {
+  const t = THEMES.find(x => x[0] === S.theme) || THEMES[0], st = document.documentElement.style;
+  [['--acc', t[2]], ['--acc-2', t[3]], ['--acc-soft', t[4]], ['--acc-ink', t[5]]].forEach(([k, v]) => st.setProperty(k, v));
+}
+function setTheme(id) { S.theme = id; save(); applyTheme(); route(); toast('Цвет: ' + (THEMES.find(x => x[0] === id) || THEMES[0])[1]); }
+
+// ---------- этапы заказа: свои или стандартные ----------
+// роль этапа нужна, чтобы КП, замер и «Ближайшее» работали и после переименования этапов
+const STAGE_ROLES = ['new', 'measure', 'kp', 'contract', 'buy', 'make', 'install', 'done'];
+const STAGE_COL = ['#3b82f6', '#06b6d4', '#8b5cf6', '#f59e0b', '#f97316', '#ec4899', '#14b8a6', '#22c55e'];
+const STAGE_EXTRA = ['#64748b', '#a855f7', '#0ea5e9', '#84cc16', '#e11d48', '#eab308', '#6366f1', '#10b981'];
+const STAGES_DEF = SET_STAGES.map((s, i) => ({ id: 'st' + i, t: s.t, d: s.d, role: STAGE_ROLES[i] || '', c: STAGE_COL[i] || STAGE_EXTRA[0] }));
+function applyStages() { const src = S.stages && S.stages.length >= 2 ? S.stages : STAGES_DEF; SET_STAGES.splice(0, SET_STAGES.length, ...src.map(s => ({ ...s }))); }
+const stIdx = role => SET_STAGES.findIndex(s => s.role === role);
+const stColor = i => (SET_STAGES[i] || {}).c || STAGE_COL[0];
+// новый список этапов: заказы остаются на своём этапе, а если его удалили — встают на предыдущий
+function stagesSave(list) {
+  const old = SET_STAGES.map(s => s.id);
+  S.projects.forEach(p => {
+    if (p.stage < 0 || stagesOf(p) !== SET_STAGES) return;
+    let i = Math.min(p.stage, old.length - 1), ni = -1;
+    while (i >= 0 && (ni = list.findIndex(s => s.id === old[i])) < 0) i--;
+    p.stage = Math.max(0, ni);
+  });
+  S.stages = list.map(s => ({ ...s })); applyStages(); save();
+}
+
+function startTrial(id) {
+  S.plan = id; S.planUntil = Date.now() + 14 * DAYMS; S.trialUsed = true; S.paidPlan = false; save();
+  closeSheet(); toast(`Включили «${TIERS[tierIdx(id)].n}» на 14 дней`); route();
+}
+function payDemo(id) {
+  const T = TIERS[tierIdx(id)];
+  sheet(`<h3>Тариф «${T.n}»</h3><p class="hint">Оплата картой появится в рабочей версии. Чтобы посмотреть, как всё работает, включим тариф в демо.</p>
+  <button class="btn main block" style="margin-top:14px" onclick="setPlan('${id}')">Включить в демо</button>`);
+}
+function setPlan(id) {
+  S.plan = id; S.planUntil = null; S.paidPlan = id !== 'free'; save();
+  closeSheet(); toast(id === 'free' ? 'Вы на тарифе «Старт»' : `Тариф «${TIERS[tierIdx(id)].n}» включён`); route();
+}
+function trialNote() {
+  if (S.plan === 'free' || S.paidPlan || !S.planUntil) return '';
+  const left = trialLeft(), T = TIERS[tierIdx(S.plan)] || TIERS[1];
+  return left > 0 ? `<a class="note trial" href="#plans">Пробный период «${T.n}»: ${plural(left, 'день', 'дня', 'дней')}. Потом — бесплатный «Старт» или платный тариф ›</a>`
+    : `<a class="note trial" href="#plans">Пробный период закончился, вы на бесплатном «Старте». Тарифы ›</a>`;
+}
+
+// ---------- компания и команда ----------
+function company() { return S.company || (S.company = { name: 'Яна — мебельные фасады', city: 'Калининград', phone: '+7 911 459-13-17', site: 'fasad-yana.ru', req: '', logo: '' }); }
+const ROLES = [['owner', 'Владелец'], ['manager', 'Менеджер'], ['measure', 'Замерщик'], ['design', 'Дизайнер'], ['shop', 'Цех'], ['install', 'Монтажник']];
+const roleName = r => (ROLES.find(x => x[0] === r) || ['', 'Сотрудник'])[1];
+const TM = id => (S.team || []).find(m => m.id === id);
+const TEAM_COLORS = ['#6366f1', '#0ea5e9', '#f59e0b', '#10b981', '#ec4899', '#8b5cf6', '#14b8a6', '#f97316'];
+const avaOf = (m, size = 26) => `<span class="ava" title="${esc(m.name)}" style="background:${m.color};width:${size}px;height:${size}px;font-size:${Math.round(size * .4)}px">${initials(m.name)}</span>`;
+function avasOf(ids, size = 24) { const ms = (ids || []).map(TM).filter(Boolean); return ms.length ? `<span class="avs">${ms.map(m => avaOf(m, size)).join('')}</span>` : ''; }
+
+// ---------- заказы ----------
+const myOrders = () => S.projects.filter(p => p.producer === 'yana' && p.stage >= 0);
+const lastStage = p => stagesOf(p).length - 1;
+const isDone = p => p.stage >= lastStage(p);
+const activeOrders = () => myOrders().filter(p => !isDone(p));
+const orderSum = p => p.sum != null && p.sum !== '' ? +p.sum : Math.round(price(p));
+const paidOf = p => (p.pays || []).reduce((a, x) => a + (+x.sum || 0), 0);
+const debtOf = p => Math.max(0, orderSum(p) - paidOf(p));
+const byDue = (a, b) => (a.due || 9e15) - (b.due || 9e15);
+// заказ только на фасады идёт по этапам цеха фасадов — кладём его в похожую колонку воронки
+const FAC_ROLE = ['new', 'buy', 'make', 'make', 'make', 'install', 'done'];
+function colOf(p) {
+  const n = SET_STAGES.length;
+  if (stagesOf(p) !== STAGES) return Math.max(0, Math.min(p.stage, n - 1));
+  const i = stIdx(FAC_ROLE[p.stage] || 'new');
+  return i >= 0 ? i : Math.min(n - 1, Math.round(p.stage / (STAGES.length - 1) * (n - 1)));
+}
+function logTo(p, t) { (p.log = p.log || []).push({ at: Date.now(), t }); }
+function srcOf(p) { return p.src || (p.kind === 'parts' ? 'basis' : p.owner === 'pro' ? 'manual' : 'site'); }
+function srcTag(p) { return { site: '<span class="tag acc">с сайта</span>', basis: '<span class="tag">Базис</span>', kp: '<span class="tag">из КП</span>' }[srcOf(p)] || ''; }
+function dueHtml(p) {
+  if (!p.due || isDone(p)) return '';
+  const d = daysTo(p.due);
+  if (d < 0) return `<span class="due bad">просрочен ${-d} дн.</span>`;
+  if (d <= 2) return `<span class="due warn">сдать ${dayWord(p.due)}</span>`;
+  return `<span class="due">до ${dmyOf(p.due)}</span>`;
+}
+const stagePill = (i, t) => `<span class="stg" style="--c:${stColor(i)}"><i></i>${esc(t || (SET_STAGES[i] || {}).t || '')}</span>`;
+function stageTagPro(p) { return isDone(p) ? '<span class="tag ok">Сдан</span>' : stagePill(colOf(p)); }
+function newOrder(o) {
+  const p = { id: 'p' + Date.now(), kind: 'order', model: 'flat', color: 'RAL 9016', cover: 'mat', items: [], created: Date.now(), owner: 'pro', producer: 'yana', stage: 0, pays: [], exps: [], team: [], log: [], ...o };
+  p.order = 'Ф-' + (++S.seq); logTo(p, 'Заказ создан');
+  S.projects.unshift(p); save(); return p;
+}
+const KIND_OF = { 'Кухня': 'kitchen', 'Шкаф': 'wardrobe', 'Гардеробная': 'wardrobe', 'Прихожая': 'hall', 'Ванная': 'bath' };
+
+// ---------- демо-данные кабинета (один раз) ----------
+function ensureCRM() {
+  if (S.crm) return;
+  const t = Date.now(), at = (d, h = 12) => { const x = new Date(t + d * DAYMS); x.setHours(h, 0, 0, 0); return x.getTime(); };
+  // заказы мебели из прошлой версии: этапов стало 8 вместо 7
+  S.projects.forEach(p => {
+    if (p.kind === 'set' && p.stage >= 0) p.stage = [0, 1, 3, 5, 5, 6, 7][p.stage] ?? p.stage;
+    if (p.producer === 'yana' && p.stage > 0 && !(p.team || []).length) p.team = ['u1']; // начатые заказы ведёт владелец
+  });
+  company();
+  if (S.welcomed) S.role = 'pro'; // сайт теперь в первую очередь для мебельщика
+  S.plan = 'master'; S.planUntil = t + 14 * DAYMS; S.trialUsed = true; S.paidPlan = false;
+  S.team = [
+    { id: 'u1', name: 'Яна', role: 'owner', phone: '+7 911 459-13-17', color: '#6366f1', me: true },
+    { id: 'u2', name: 'Сергей', role: 'measure', phone: '+7 900 100-20-31', color: '#0ea5e9' },
+    { id: 'u3', name: 'Ольга', role: 'design', phone: '+7 900 100-20-32', color: '#ec4899' },
+    { id: 'u4', name: 'Андрей', role: 'install', phone: '+7 900 100-20-33', color: '#10b981' }
+  ];
+  S.kps = []; S.kpSeq = 0; S.usage = { basis: [] };
+  let n = 0;
+  const mk = o => { const p = { id: 'o' + (++n) + t.toString(36).slice(-4), kind: 'order', model: 'flat', color: 'RAL 9016', cover: 'mat', items: [], owner: 'pro', producer: 'yana', pays: [], team: [], log: [], ...o }; p.order = 'Ф-' + (++S.seq); p.log.unshift({ at: p.created, t: 'Заказ создан' }); S.projects.push(p); return p; };
+  const tpl = i => { try { return presetCfg(TEMPLATES[i]); } catch (e) { return null; } };
+  const fromCfg = c => c ? { kind: 'set', cfg: c, model: c.model, color: c.color, cover: c.cover, items: estimate(c).facades } : {};
+  const o1 = mk({ ...fromCfg(tpl(1)), name: 'Кухня угловая 3,2 м', client: 'Марина Белова', phone: '+7 900 512-44-10', addr: 'ул. Горького, 112', stage: 0, created: t - 3 * 3600e3, src: 'site' });
+  S.chats.unshift({ id: 'c-' + o1.id, kind: 'dm', with: 'yana', project: o1.id, unread: 1, other: true, msgs: [{ me: true, project: o1.id, text: 'Здравствуйте! Собрала кухню у вас на сайте. Посчитайте, пожалуйста, хотим к весне', at: t - 3 * 3600e3 }] });
+  const o2 = mk({ ...fromCfg(tpl(0)), name: 'Кухня прямая 3 м', client: 'Анна Ракитина', phone: '+7 900 233-71-08', addr: 'Ленинский пр., 30', stage: 2, created: t - 6 * DAYMS, due: at(34), team: ['u3'], src: 'site' });
+  mk({ name: 'Шкаф-купе в прихожую', what: 'Шкаф', client: 'Игорь Седов', phone: '+7 900 318-02-55', addr: 'ул. Пролетарская, 7, кв. 41', stage: 1, sum: 86000, created: t - 2 * DAYMS, due: at(35), team: ['u2'], meas: { ts: at(1, 12), who: 'u2' } });
+  const o4 = mk({ name: 'Гардеробная 2,6 м', what: 'Гардеробная', client: 'Дмитрий Ковалёв', phone: '+7 900 640-17-93', addr: 'ул. Сельма, 9', stage: 3, sum: 158000, created: t - 9 * DAYMS, due: at(28), team: ['u3', 'u1'], pays: [{ at: t - DAYMS, sum: 50000, n: 'Предоплата' }] });
+  const c3 = tpl(3);
+  mk({ name: 'Кухня с островом', what: 'Кухня', client: 'Семья Гусевых', phone: '+7 900 871-12-40', addr: 'ул. Тенистая, 3', parts: c3 ? partsOf(c3) : undefined, src: 'basis', stage: 5, sum: 389000, created: t - 21 * DAYMS, due: at(9), team: ['u1', 'u4'], pays: [{ at: t - 18 * DAYMS, sum: 200000, n: 'Предоплата' }] });
+  mk({ name: 'Комод в детскую', what: 'Другое', client: 'Светлана Миронова', phone: '+7 900 871-56-23', stage: 4, sum: 41000, created: t - 16 * DAYMS, due: at(-2), team: ['u1'], pays: [{ at: t - 15 * DAYMS, sum: 20000, n: 'Предоплата' }] });
+  mk({ name: 'Тумба под раковину', what: 'Ванная', client: 'Ксения Лебедева', phone: '+7 900 455-90-31', addr: 'ул. Багратиона, 52', stage: 6, sum: 32000, created: t - 25 * DAYMS, due: at(1), team: ['u4'], pays: [{ at: t - 24 * DAYMS, sum: 16000, n: 'Предоплата' }] });
+  mk({ name: 'Кухня 2,4 м', what: 'Кухня', client: 'Павел Орлов', phone: '+7 900 702-38-64', stage: 7, sum: 176000, created: t - 40 * DAYMS, due: at(-6), doneAt: at(-6), team: ['u1', 'u4'], pays: [{ at: t - 39 * DAYMS, sum: 90000, n: 'Предоплата' }, { at: t - 6 * DAYMS, sum: 86000, n: 'Окончательный расчёт' }] });
+  // КП
+  const kp = o => { const k = { id: 'k' + (S.kpSeq + 1) + t.toString(36).slice(-4), no: ++S.kpSeq, status: 'draft', disc: 0, days: 30, pre: 50, warr: 12, note: '', ...o }; k.valid = k.valid || k.created + 14 * DAYMS; S.kps.unshift(k); return k; };
+  const L = (n, q, u, p) => ({ n, q, u, p });
+  kp({ client: 'Роман Ефимов', phone: '+7 900 377-81-02', title: 'Шкаф распашной в спальню', status: 'declined', created: t - 12 * DAYMS, lines: [L('Шкаф распашной 2,0 м, ЛДСП Egger', 1, 'компл.', 68000), L('Доставка и сборка', 1, 'усл.', 6000)] });
+  const k2 = kp({ client: o4.client, phone: o4.phone, title: o4.name, order: o4.id, status: 'accepted', created: t - 8 * DAYMS, lines: [L('Корпус гардеробной, ЛДСП Egger 16 мм', 1, 'компл.', 92000), L('Фасады МДФ, эмаль', 6, 'шт', 7500), L('Фурнитура: штанги, ящики с доводчиком', 1, 'компл.', 14000), L('Доставка и монтаж', 1, 'усл.', 7000)] });
+  o4.kp = k2.id; o4.log.push({ at: k2.created, t: 'Создано ' + kpNo(k2) }, { at: k2.created + DAYMS, t: kpNo(k2) + ' принято' });
+  const k3 = kp({ client: o2.client, phone: o2.phone, title: o2.name, order: o2.id, status: 'sent', created: t - 2 * DAYMS, lines: kpLinesOf(o2), cfg: o2.cfg ? JSON.parse(JSON.stringify(o2.cfg)) : null });
+  o2.kp = k3.id; o2.log.push({ at: k3.created, t: 'Создано ' + kpNo(k3) });
+  kp({ client: 'Виктория Соболева', phone: '+7 900 610-45-77', title: 'Кухня прямая 3,4 м', status: 'draft', created: t - 3600e3, lines: [L('Кухня: корпуса и фасады', 1, 'компл.', 168000), L('Столешница, кварц', 3.4, 'м', 29000), L('Сборка и установка', 1, 'усл.', 16000)] });
+  S.crm = 1; save();
+}
+
+// новый дизайн: цвета команды, ставки быстрой цены и демо-расходы (один раз)
+function ensureCRM2() {
+  if ((S.crm || 0) >= 2) return;
+  const map = { '#8a6a45': '#6366f1', '#4f6d7a': '#0ea5e9', '#7a5a7a': '#ec4899', '#5a7a4f': '#10b981', '#9a5a3c': '#f97316', '#3f6f8f': '#14b8a6', '#6b6258': '#8b5cf6', '#7a6a2f': '#f59e0b' };
+  (S.team || []).forEach(m => { if (map[m.color]) m.color = map[m.color]; });
+  S.rates = S.rates || { kitchen: 45000, wardrobe: 32000, facade: 11000, mount: 10 };
+  S.exps = S.exps || [];
+  const t = Date.now(), ago = d => t - d * DAYMS, O = name => myOrders().find(p => p.client === name);
+  const add = (p, d, sum, cat, n = '') => p && (p.exps = p.exps || []).push({ at: ago(d), sum, cat, n });
+  if (O('Семья Гусевых') && !S.exps.length && !myOrders().some(p => (p.exps || []).length)) {
+    const g = O('Семья Гусевых'), k = O('Дмитрий Ковалёв'), m = O('Светлана Миронова'), l = O('Ксения Лебедева'), o = O('Павел Орлов');
+    add(g, 17, 86000, 'Материалы', 'ЛДСП Egger, ХДФ, кромка'); add(g, 16, 42000, 'Фурнитура', 'Blum'); add(g, 11, 64000, 'Материалы', 'Фасады МДФ, эмаль');
+    add(k, 1, 31000, 'Материалы'); add(m, 14, 9800, 'Материалы'); add(l, 22, 7400, 'Материалы'); add(l, 3, 3000, 'Работа');
+    add(o, 38, 48000, 'Материалы'); add(o, 37, 17500, 'Фурнитура'); add(o, 6, 12000, 'Работа');
+    const d = new Date(), m1 = Math.min(t, new Date(d.getFullYear(), d.getMonth(), 1, 10).getTime()), m0 = new Date(d.getFullYear(), d.getMonth() - 1, 1, 10).getTime();
+    S.exps.push({ at: m1, sum: 35000, cat: 'Аренда', n: 'Аренда цеха' }, { at: m0, sum: 35000, cat: 'Аренда', n: 'Аренда цеха' }, { at: ago(5), sum: 6000, cat: 'Реклама', n: 'Авито' }, { at: ago(12), sum: 4800, cat: 'Прочее', n: 'Пильные диски и свёрла' });
+  }
+  S.crm = 2; save();
+}
+
+// ---------- навигация ----------
+// телефон: Заказы · КП · «Создать» · Деньги · Ещё; компьютер: всё слева, «Создать» — главная кнопка
+const _tabsBase = tabs;
+tabs = function (cur) {
+  if (S.role !== 'pro') return _tabsBase(cur);
+  cur = cur || window._tab; window._tab = cur;
+  const u = unreadTotal(), T = tier(), left = trialLeft();
+  const list = [['orders', 'Заказы', I.orders], ['kps', 'КП', I.kp], ['+', 'Создать', I.plus], ['money', 'Деньги', I.money], ['team', 'Команда', I.team, 'wide'], ['build', 'Конструктор', I.build, 'wide'], ['chats', 'Чаты', I.chat, 'wide'], ['quick', 'Быстрая цена', I.calc, 'wide'], ['more', 'Ещё', I.more]];
+  const sub = !S.paidPlan && left && S.plan === planId() && planId() !== 'free' ? 'пробный, ещё ' + plural(left, 'день', 'дня', 'дней') : T.m ? rub(T.m) + ' в месяц' : 'бесплатно';
+  $('#tabs').innerHTML = `<a class="side-logo" href="#">${BRAND.name}<span>${BRAND.dot}</span></a>` + list.map(([k, t, ic, cls]) => k === '+'
+    ? `<a class="fab" role="button" tabindex="0" href="javascript:void 0" onclick="plusSheet()">${ic}<span>${t}</span></a>`
+    : `<a href="#${k}" class="${cur === k ? 'on' : ''} ${cls || ''}">${ic}<span>${t}</span>${u && (k === 'chats' || (k === 'more' && !WIDE())) ? `<span class="cnt">${u}</span>` : ''}</a>`).join('')
+    + `<a class="side-plan" href="#plans"><b>Тариф «${T.n}»</b><span>${sub}</span></a>`;
+};
+const chatBtn = () => { const u = unreadTotal(); return `<a class="iconbtn chatb" href="#chats" aria-label="Чаты">${I.chat}${u ? `<span class="dot">${u}</span>` : ''}</a>`; };
+const toRole = (pro, cl) => () => S.role === 'pro' ? pro : cl;
+// на телефоне эти разделы живут в «Ещё», на компьютере — в боковом меню
+const mobMore = k => () => S.role === 'pro' && !WIDE() ? 'more' : k;
+Object.assign(VIEWS, { kps: v => vKPs(v), kp: (v, id) => vKP(v, id), kv: (v, id) => vKV(v, id), team: v => vTeam(v), more: v => vMore(v), money: v => vMoney(v), stages: v => vStages(v), quick: v => vQuick(v) });
+Object.assign(VIEW_TAB, { kp: 'kps', me: toRole('more', 'me'), plans: toRole('more', 'me'), price: toRole('more', 'me'), market: toRole('more', 'market'), maker: toRole('more', 'market'), team: mobMore('team'), build: mobMore('build'), chats: mobMore('chats'), chat: mobMore('chats'), quick: mobMore('quick'), stages: 'more' });
+visibleChats = function () { return S.chats.filter(c => c.kind === 'group' || (S.role === 'pro' ? c.with === 'yana' : !c.other)); };
+const _vMeBase = vMe;
+vMe = function (v) { if (S.role === 'pro') return vMore(v); _vMeBase(v); };
+resetAll = function () { localStorage.removeItem('fasady'); localStorage.removeItem('fasady.draft'); S = seedState(); applyStages(); ensureCRM(); ensureCRM2(); applyTheme(); save(); location.hash = ''; route(); };
+// шапка страницы: на компьютере — крупный заголовок, на телефоне у подстраниц — стрелка «назад»
+function pageTop(title, sub, act, back, mode) {
+  if (back && (mode === 'sub' || !WIDE())) { bar(title, back); return `<div class="phead sub">${sub ? `<p class="hint sp">${sub}</p>` : '<span class="sp"></span>'}${act || ''}</div>`; }
+  bar(chatBtn());
+  return `<div class="phead"><div class="sp"><h1>${title}</h1>${sub ? `<p class="hint">${sub}</p>` : ''}</div>${act || ''}</div>`;
+}
+
+// ---------- первый экран: сначала мебельщик ----------
+vWelcome = function (v) {
+  bar('');
+  $('#tabs').style.display = 'none'; document.body.dataset.page = 'welcome';
+  const F = [['#3b82f6', I.orders, 'Заказы по этапам', 'От заявки до монтажа. Видно, кто ведёт и когда сдавать.'],
+    ['#8b5cf6', I.kp, 'КП за минуту', 'Ссылкой или PDF — клиент примет в один клик.'],
+    ['#22c55e', I.money, 'Деньги', 'Оплаты, расходы и прибыль по каждому заказу.'],
+    ['#f97316', I.qr, 'Базис и QR-бирки', 'Детали из Базиса, раскрой и бирки для цеха.'],
+    ['#06b6d4', I.team, 'Команда', 'Замерщик, цех и монтажники видят свои заказы.'],
+    ['#ec4899', I.calc, 'Быстрая цена', 'Назовите цену, пока клиент на телефоне.']];
+  v.innerHTML = `
+  <div class="hero">
+    <span class="pill">Для мебельщиков и мастерских</span>
+    <h2>Заказы, КП, деньги и команда — в одном телефоне</h2>
+    <p>Ведите заказы по этапам, отправляйте КП, считайте прибыль и печатайте бирки для цеха. А клиенты сами соберут кухню в конструкторе и пришлют вам с ценой.</p>
+    <button class="btn main big" onclick="S.welcomed=true;S.role='pro';save();location.hash='orders';route()">Начать бесплатно</button>
+    <p class="hint">14 дней — все функции «Мастера», потом бесплатный «Старт» или платный тариф. Карта не нужна.</p>
+  </div>
+  <div class="feats">${F.map(([c, ic, t, d]) => `<div class="feat"><div class="fi c" style="--c:${c}">${ic}</div><div><b>${t}</b><div class="hint">${d}</div></div></div>`).join('')}</div>
+  <button class="btn block" style="margin-top:12px" onclick="S.welcomed=true;S.role='client';save();location.hash='build';route()">Я заказчик — собрать кухню</button>`;
+};
+
+// ---------- заказы: воронка ----------
+let OV = 'kanban', OM = 'all', OQ = '';
+vOrders = function (v) {
+  const all = myOrders(), act = all.filter(p => !isDone(p)), done = all.filter(isDone);
+  const mine = p => OM === 'all' || (OM === 'none' ? !(p.team || []).length : (p.team || []).includes(OM));
+  const sumAct = act.reduce((a, p) => a + orderSum(p), 0), paidAct = act.reduce((a, p) => a + paidOf(p), 0), money = can('money');
+  const lock = '<b class="muted">—</b><small>на «Мастере»</small>';
+  v.innerHTML = pageTop('Заказы', `${plural(act.length, 'заказ', 'заказа', 'заказов')} в работе${sumAct ? ' · ' + short(sumAct) : ''}`, '<button class="btn sm main" onclick="newOrderSheet()">+ Заказ</button>') + `
+  ${trialNote()}${obCard()}
+  <label class="search">${I.search}<input id="oq" type="search" placeholder="Поиск: клиент, телефон, номер заказа" value="${esc(OQ)}" oninput="OQ=this.value;orderSearch()" autocomplete="off"></label>
+  <div id="ores"></div>
+  <div id="oboard">
+  <div class="kpi3">
+    <div class="kpi"><span class="kl"><i style="background:#3b82f6"></i>В работе</span><b>${act.length}</b><small>${short(sumAct)}</small></div>
+    <a class="kpi" href="#money"><span class="kl"><i style="background:var(--ok)"></i>Получено</span>${money ? `<b>${short(paidAct)}</b><small>от клиентов</small>` : lock}</a>
+    <a class="kpi" href="#money"><span class="kl"><i style="background:#f97316"></i>К оплате</span>${money ? `<b>${short(sumAct - paidAct)}</b><small>остаток</small>` : lock}</a>
+  </div>
+  ${todayCard(act)}
+  <div class="vtabs"><div class="seg">${[['kanban', 'Этапы'], ['list', 'Список'], ['archive', 'Архив · ' + done.length]].map(([k, n]) => `<button class="${OV === k ? 'on' : ''}" onclick="OV='${k}';route()">${n}</button>`).join('')}</div><a class="btn sm link" href="#stages" title="Настроить этапы">${I.steps}<span class="wtxt">Настроить этапы</span></a></div>
+  <div class="chips" style="margin-top:10px">${[['all', 'Все'], ...(S.team || []).map(m => [m.id, m.name]), ['none', 'Без ответственного']].map(([k, n]) => `<button class="chip ${OM === k ? 'on' : ''}" onclick="OM='${k}';route()">${esc(n)}</button>`).join('')}</div>
+  ${OV === 'kanban' ? kanbanHTML(act.filter(mine), done.filter(mine)) : OV === 'list' ? listHTML(act.filter(mine).sort(byDue)) : listHTML(done.filter(mine).sort((a, b) => (b.doneAt || b.created) - (a.doneAt || a.created)), true)}
+  <div class="card basis"><div class="fi c" style="--c:#64748b">${I.basis}</div><div class="sp"><b>Проект в Базисе?</b><div class="hint">Загрузите ведомость деталей — заведём заказ, посчитаем листы и кромку, построим раскрой.</div><button class="btn sm" onclick="importParts()">Загрузить из Базиса</button></div></div>
+  </div>`;
+  if (OQ) orderSearch();
+};
+// поиск обновляет только список под строкой — курсор остаётся в поле
+function orderSearch() {
+  const box = $('#ores'), board = $('#oboard'); if (!box) return;
+  const q = OQ.trim().toLowerCase(), dq = q.replace(/\D/g, '');
+  if (!q) { box.innerHTML = ''; board.style.display = ''; return; }
+  const found = myOrders().filter(p => [p.client, p.name, p.order, p.addr].some(x => String(x || '').toLowerCase().includes(q)) || (dq.length >= 3 && String(p.phone || '').replace(/\D/g, '').includes(dq)));
+  board.style.display = 'none';
+  box.innerHTML = found.length ? `<div class="hint" style="margin:12px 4px 0">Нашли: ${found.length}</div>${listHTML(found.sort(byDue))}` : '<div class="empty"><b>Ничего не нашли</b>Проверьте имя, номер заказа или телефон.</div>';
+}
+function kanbanHTML(list, done) {
+  const st = SET_STAGES, last = st.length - 1;
+  return `<div class="kb">${st.map((s, i) => {
+    const items = i === last ? done.slice().sort((a, b) => (b.doneAt || b.created) - (a.doneAt || a.created)).slice(0, 3) : list.filter(p => colOf(p) === i).sort(byDue);
+    const sum = items.reduce((a, p) => a + orderSum(p), 0);
+    return `<div class="kbcol" style="--c:${stColor(i)}"><div class="kbh"><span class="sdot"></span><b>${esc(s.t)}</b><span class="kbn">${i === last ? done.length : items.length}</span></div>
+      ${items.length && i < last ? `<div class="kbs">${short(sum)}</div>` : ''}
+      ${items.map(cardHTML).join('') || '<div class="kbe">Пока пусто</div>'}
+      ${i === last && done.length > 3 ? `<button class="btn link sm" onclick="OV='archive';route()">Весь архив · ${done.length}</button>` : ''}</div>`;
+  }).join('')}</div>`;
+}
+function cardHTML(p) {
+  const money = can('money'), sum = orderSum(p), debt = debtOf(p);
+  const pay = !money || !sum || isDone(p) ? '' : !debt ? '<span class="tag ok">оплачен</span>' : paidOf(p) ? `<span class="hint">ост. ${rub(debt)}</span>` : '<span class="tag warn">без предоплаты</span>';
+  return `<a class="kbc" href="#order/${p.id}">
+    <div class="row"><b class="sp ell">${esc(p.client || 'Клиент')}</b>${srcTag(p)}</div>
+    <div class="kbm ell">${p.order} · ${esc(p.name)}</div>
+    <div class="row kbf"><b>${sum ? rub(sum) : '<span class="hint">без суммы</span>'}</b><span class="sp"></span>${dueHtml(p)}</div>
+    <div class="row kbf">${avasOf(p.team) || '<span class="hint">не назначен</span>'}<span class="sp"></span>${pay}</div>
+  </a>`;
+}
+function listHTML(list, archive) {
+  if (!list.length) return `<div class="empty">${archive ? 'Сданных заказов пока нет' : 'Здесь пусто'}</div>`;
+  return `<div class="card list olist">${list.map(p => `<a class="li" href="#order/${p.id}"><div class="sp" style="min-width:0">
+    <div class="row"><span class="t sp ell">${esc(p.client || 'Клиент')}</span><b class="nw">${orderSum(p) ? rub(orderSum(p)) : ''}</b></div>
+    <div class="row"><span class="s sp ell">${p.order} · ${esc(p.name)}</span>${archive ? `<span class="hint">${dmyOf(p.doneAt || p.created)}</span>` : dueHtml(p)}</div>
+    <div class="row" style="margin-top:6px">${stageTagPro(p)}<span class="sp"></span>${avasOf(p.team, 22)}</div></div></a>`).join('')}</div>`;
+}
+function todayCard(act) {
+  const items = [], mi = stIdx('measure');
+  act.forEach(p => {
+    if (p.meas && colOf(p) <= mi && daysTo(p.meas.ts) >= 0 && daysTo(p.meas.ts) <= 2) items.push([p.meas.ts, `Замер · ${esc(p.client)}`, `${dayWord(p.meas.ts)}, ${hmOf(p.meas.ts)}${TM(p.meas.who) ? ' · ' + esc(TM(p.meas.who).name) : ''}`, p.id, 'meas', I.ruler]);
+    if (p.due && daysTo(p.due) <= 2) items.push([p.due, `${daysTo(p.due) < 0 ? 'Просрочен' : 'Сдать'} · ${esc(p.client)}`, `${esc(p.name)} · ${daysTo(p.due) < 0 ? 'срок был ' + dmyOf(p.due) : dayWord(p.due)}`, p.id, daysTo(p.due) < 0 ? 'bad' : 'warn', daysTo(p.due) < 0 ? I.alert : I.clock]);
+  });
+  const nobody = act.filter(p => !(p.team || []).length).length;
+  if (!items.length && !nobody) return '';
+  items.sort((a, b) => a[0] - b[0]);
+  return `<div class="card today"><div class="row"><b class="sp">Ближайшее</b><span class="hint">${Math.min(4, items.length) + (nobody ? 1 : 0)}</span></div>
+    ${items.slice(0, 4).map(([, t, s, id, cls, icn]) => `<a class="tdi ${cls}" href="#order/${id}"><span class="ti">${icn}</span><span class="sp"><span class="t">${t}</span><span class="s">${s}</span></span>${I.chev}</a>`).join('')}
+    ${nobody ? `<button class="tdi none" onclick="OM='none';OV='list';route()"><span class="ti">${I.user}</span><span class="sp"><span class="t">${plural(nobody, 'заказ', 'заказа', 'заказов')} без ответственного</span><span class="s">Назначьте, кто ведёт</span></span>${I.chev}</button>` : ''}</div>`;
+}
+
+// ---------- новый заказ ----------
+let NO = null;
+function newOrderSheet() {
+  if (!gate('orders')) return;
+  NO = NO || { what: 'Кухня', team: [] };
+  const chip = (on, txt, js) => `<button class="chip ${on ? 'on' : ''}" onclick="${js}">${txt}</button>`;
+  sheet(`<h3>Новый заказ</h3>
+  <label class="f">Клиент</label><input class="in" placeholder="Имя" value="${esc(NO.client || '')}" oninput="NO.client=this.value">
+  <label class="f">Телефон</label><input class="in" inputmode="tel" placeholder="+7" value="${esc(NO.phone || '')}" oninput="NO.phone=this.value">
+  <label class="f">Что делаем</label><div class="chips wrap">${['Кухня', 'Шкаф', 'Гардеробная', 'Прихожая', 'Ванная', 'Другое'].map(w => chip(NO.what === w, w, `NO.what='${w}';pickOne(this)`)).join('')}</div>
+  <label class="f">Адрес</label><input class="in" placeholder="Улица, дом, квартира" value="${esc(NO.addr || '')}" oninput="NO.addr=this.value">
+  <div class="two"><div><label class="f">Сумма, ₽</label><input class="in" inputmode="numeric" placeholder="можно позже" value="${esc(NO.sum || '')}" oninput="NO.sum=this.value"></div>
+    <div><label class="f">Сдать до</label><input class="in" type="date" value="${esc(NO.due || '')}" oninput="NO.due=this.value"></div></div>
+  <label class="f">Кто ведёт</label><div class="chips wrap">${(S.team || []).map(m => chip(NO.team.includes(m.id), esc(m.name), `NO.team=NO.team.includes('${m.id}')?NO.team.filter(x=>x!=='${m.id}'):NO.team.concat('${m.id}');this.classList.toggle('on')`)).join('')}</div>
+  <button class="btn main block" style="margin-top:16px" onclick="createOrder()">Создать заказ</button>
+  <div class="row" style="gap:8px;margin-top:8px"><button class="btn sp" onclick="NO=null;closeSheet();CFG=null;location.hash='build';toast('Соберите проект и нажмите «Готово» → «Создать заказ»')">В конструкторе</button><button class="btn sp" onclick="closeSheet();importParts()">Из Базиса</button></div>`);
+}
+function pickOne(b) { b.parentNode.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); }
+function createOrder() {
+  const n = NO || {};
+  if (!(n.client || '').trim() && !(n.phone || '').trim()) { toast('Впишите имя или телефон клиента'); return; }
+  const p = newOrder({ name: n.what === 'Другое' ? 'Заказ' : n.what, what: n.what, client: (n.client || '').trim() || 'Клиент', phone: (n.phone || '').trim(), addr: (n.addr || '').trim(), sum: n.sum ? Math.round(toNum(n.sum)) : null, due: n.due ? new Date(n.due + 'T12:00').getTime() : null, team: n.team || [], src: 'manual' });
+  NO = null; obSet('order'); closeSheet(); toast(`Заказ ${p.order} создан`); location.hash = 'order/' + p.id;
+}
+
+// ---------- карточка заказа ----------
+vOrder = function (id) {
+  const v = $('#view'), p = PR(id);
+  if (!p) { bar('Заказ', 'orders'); v.innerHTML = '<div class="empty"><b>Заказ не найден</b></div>'; return; }
+  bar(`${p.order} · ${esc(p.client || 'Клиент')}`, 'orders');
+  const st = stagesOf(p), last = st.length - 1, cur = Math.min(p.stage, last), ci = colOf(p);
+  const chat = S.chats.find(c => c.kind === 'dm' && c.project === p.id);
+  const k = p.kp && KPx(p.kp);
+  const team = (p.team || []).map(TM).filter(Boolean);
+  const nParts = p.parts ? p.parts.reduce((a, x) => a + x.q, 0) : 0;
+  const qa = (href, icn, t, attrs = '') => `<a class="qai" href="${href}" ${attrs}><span>${icn}</span>${t}</a>`;
+  const doc = (c, icn, t, s, js) => `<button class="doc" onclick="${js}"><div class="fi c" style="--c:${c}">${icn}</div><div class="sp"><b>${t}</b><div class="hint">${s}</div></div>${I.chev}</button>`;
+  const head = `<div class="card ohead">
+    <div class="row" style="flex-wrap:wrap;gap:6px">${isDone(p) ? '<span class="tag ok">Сдан</span>' : stagePill(ci)}${srcTag(p)}${dueHtml(p)}</div>
+    <div class="row" style="align-items:flex-start;margin-top:8px"><div class="sp" style="min-width:0"><h2 class="otitle">${esc(p.name)}</h2>
+      <div class="hint">${esc(p.client || 'Клиент')}${p.phone ? ' · <span class="nw">' + esc(p.phone) + '</span>' : ''}${p.addr ? '<br>' + esc(p.addr) : ''}</div></div>
+      <button class="iconbtn" onclick="editOrderSheet('${p.id}')" aria-label="Изменить заказ" title="Изменить">${I.edit}</button></div>
+    <div class="qa">${p.phone ? qa(telOf(p.phone), I.phone, 'Позвонить') + qa(waOf(p.phone, `Здравствуйте! Это ${company().name}, по заказу ${p.order}.`), I.wa, 'WhatsApp', 'target="_blank" rel="noopener"') : ''}${chat ? qa('#chat/' + chat.id, I.chat, 'Чат') : ''}${k ? qa('#kp/' + k.id, I.kp, 'КП') : qa('javascript:void 0', I.kp, 'Сделать КП', `onclick="kpFromOrder('${p.id}')"`)}</div>
+  </div>`;
+  const stage = `<div class="card stagecard" style="--c:${stColor(ci)}">
+    <div class="row"><span class="hint sp">Этап ${cur + 1} из ${st.length}</span>${chat ? '<span class="hint">клиент видит этап</span>' : ''}</div>
+    <div class="stt">${esc(st[cur].t)}</div><div class="hint">${esc(st[cur].d || '')}</div>
+    <div class="segbar">${st.map((s, i) => `<i class="${i <= cur ? 'on' : ''}"></i>`).join('')}</div>
+    ${p.stage < last ? `<button class="btn main block" onclick="setStage('${p.id}',${p.stage + 1})">${p.stage === 0 ? 'Принять в работу' : 'Дальше: ' + esc(st[p.stage + 1].t)}</button>` : `<p class="hint" style="margin:10px 0 0">Заказ сдан${p.doneAt ? ' ' + dmyOf(p.doneAt) : ''}.</p>`}
+    <details class="allst"><summary>Все этапы</summary><div class="steps">${st.map((s, i) => `<div class="stp ${i < p.stage ? 'done' : i === p.stage ? 'cur' : 'todo'}" onclick="stageAsk('${p.id}',${i})"><div class="n">${i < p.stage ? '✓' : i + 1}</div><div><div class="t">${esc(s.t)}</div></div></div>`).join('')}</div>
+      ${st === SET_STAGES ? '<a class="btn link sm" href="#stages">Настроить этапы</a>' : ''}</details>
+  </div>`;
+  const teamCard = `<div class="sec"><h2>Кто ведёт</h2><button class="btn link" onclick="assignSheet('${p.id}')">${team.length ? 'Изменить' : 'Назначить'}</button></div>
+  <div class="card">${team.map(m => `<div class="tmr">${avaOf(m, 36)}<div class="sp"><b>${esc(m.name)}</b><div class="hint">${roleName(m.role)}</div></div>${m.phone ? `<a class="iconbtn" href="${telOf(m.phone)}" aria-label="Позвонить: ${esc(m.name)}">${I.phone}</a>` : ''}</div>`).join('') || `<button class="btn block" onclick="assignSheet('${p.id}')">Назначить ответственного</button>`}</div>`;
+  const docs = `<div class="sec"><h2>Документы</h2></div>
+  <div class="docs">
+    ${doc('#8b5cf6', I.kp, k ? kpNo(k) : 'Сделать КП', k ? KP_ST[k.status][0] + ' · ' + rubx(kpTotal(k)) : 'Из сметы заказа — ссылкой или PDF', k ? `location.hash='kp/${k.id}'` : `kpFromOrder('${p.id}')`)}
+    ${doc('#f59e0b', I.build, p.cfg ? 'Проект в конструкторе' : 'Собрать проект', p.cfg ? 'Схема, 3D, смета' : 'Схема, 3D и смета для клиента', `openCfg('${p.id}')`)}
+    ${p.cfg || p.parts ? doc('#f97316', I.basis, 'Детали и раскрой', `${p.parts ? 'из Базиса · ' + plural(nParts, 'деталь', 'детали', 'деталей') : 'по проекту'} · листы и кромка`, `PARTS_TAB='list';location.hash='parts/${p.id}'`) : ''}
+    ${p.cfg || p.parts ? doc('#0ea5e9', I.qr, 'QR-бирки на детали', 'Печать на А4 или на термопринтере', `labelsSheet('${p.id}')`) : ''}
+    ${doc('#64748b', I.basis, p.parts ? 'Заменить ведомость Базиса' : 'Загрузить из Базиса', 'Excel или CSV с деталями', `importParts('${p.id}')`)}
+  </div>`;
+  v.innerHTML = `<div class="ord2"><div class="ocol">${head}${stage}${moneyCard(p)}${teamCard}${ci <= stIdx('measure') || p.meas ? measCard(p) : ''}</div>
+  <div class="ocol">${docs}
+  ${p.cfg ? `<div class="scheme" style="margin-top:12px"><div class="row" style="margin-bottom:6px"><b class="sp">Чертёж</b><button class="btn sm" onclick="printKP(PR('${p.id}').cfg, PR('${p.id}').name)">PDF</button></div><div class="svgwrap">${renderFront(p.cfg, 'draw')}</div></div>` : ''}
+  ${!p.cfg && p.items && p.items.length ? `<div class="card" style="margin-top:12px"><b style="font-size:14px">Фасады: ${M(p.model).name}, ${C(p.color).n.toLowerCase()}, ${CV(p.cover).n.toLowerCase()}</b>
+    ${p.items.map(i => `<div class="row" style="font-size:14px;padding:4px 0;border-bottom:1px solid var(--line)"><span>${i.h} × ${i.w} мм</span><span class="sp"></span><span>${i.q} шт</span></div>`).join('')}</div>` : ''}
+  <div class="sec"><h2>Заметки</h2></div>
+  <textarea class="in" rows="3" placeholder="Что важно не забыть: цвет кромки, этаж без лифта…" onchange="PR('${p.id}').notes=this.value;save();toast('Сохранено')">${esc(p.notes || '')}</textarea>
+  ${(p.log || []).length ? `<details class="hist"><summary class="hint">История · ${p.log.length}</summary>${p.log.slice().reverse().map(l => `<div class="row"><span class="hint" style="flex:none">${dmyOf(l.at)}, ${hmOf(l.at)}</span><span class="sp">${esc(l.t)}</span></div>`).join('')}</details>` : ''}
+  <button class="btn link block" style="margin-top:14px;color:var(--bad)" onclick="if(confirm('Удалить заказ ${p.order}?')){S.projects=S.projects.filter(x=>x.id!=='${p.id}');save();location.hash='orders'}">Удалить заказ</button></div></div>`;
+};
+function stageAsk(pid, i) {
+  const p = PR(pid); if (!p || i === p.stage) return;
+  if (confirm(`Поставить этап «${stagesOf(p)[i].t}»?`)) setStage(pid, i);
+}
+setStage = function (pid, i) {
+  const p = PR(pid), st = stagesOf(p), last = st.length - 1;
+  p.stage = i;
+  if (i === last) p.doneAt = Date.now(); else delete p.doneAt;
+  logTo(p, 'Этап: ' + st[i].t);
+  const chat = S.chats.find(c => c.kind === 'dm' && c.project === pid);
+  if (chat) chat.msgs.push({ sys: true, text: i === last ? `Заказ ${p.order} готов` : 'Этап: ' + st[i].t, at: Date.now() });
+  save(); toast(i === last ? 'Заказ сдан и ушёл в архив' : 'Этап: ' + st[i].t); route();
+};
+function editOrderSheet(pid) {
+  const p = PR(pid);
+  sheet(`<h3>Заказ ${p.order}</h3>
+  <label class="f">Что делаем</label><input class="in" id="eo-name" value="${esc(p.name)}">
+  <label class="f">Клиент</label><input class="in" id="eo-client" value="${esc(p.client || '')}">
+  <label class="f">Телефон</label><input class="in" id="eo-phone" inputmode="tel" value="${esc(p.phone || '')}" placeholder="+7">
+  <label class="f">Адрес</label><input class="in" id="eo-addr" value="${esc(p.addr || '')}" placeholder="Улица, дом, квартира">
+  <div class="two"><div><label class="f">Сумма, ₽</label><input class="in" id="eo-sum" inputmode="numeric" value="${p.sum != null ? p.sum : ''}" placeholder="${Math.round(price(p)) || 'по смете'}"></div>
+    <div><label class="f">Сдать до</label><input class="in" id="eo-due" type="date" value="${p.due ? ymdOf(p.due) : ''}"></div></div>
+  <button class="btn main block" style="margin-top:16px" onclick="saveOrderEdit('${pid}')">Сохранить</button>`);
+}
+function saveOrderEdit(pid) {
+  const p = PR(pid), val = id => $('#' + id).value.trim();
+  p.name = val('eo-name') || p.name; p.client = val('eo-client') || p.client; p.phone = val('eo-phone'); p.addr = val('eo-addr');
+  p.sum = val('eo-sum') ? Math.round(toNum(val('eo-sum'))) : null;
+  p.due = val('eo-due') ? new Date(val('eo-due') + 'T12:00').getTime() : null;
+  logTo(p, 'Данные заказа изменены'); save(); closeSheet(); route(); toast('Сохранено');
+}
+function assignSheet(pid) {
+  const p = PR(pid);
+  sheet(`<h3>Кто ведёт ${p.order}</h3><p class="hint">${esc(p.client || '')} · ${esc(p.name)}</p>
+  <div id="as-list">${(S.team || []).map(m => `<button class="opt ${(p.team || []).includes(m.id) ? 'on' : ''}" data-id="${m.id}" onclick="this.classList.toggle('on')">${avaOf(m, 36)}<div class="sp"><b>${esc(m.name)}</b><div class="s">${roleName(m.role)}</div></div><span class="ck"></span></button>`).join('')}</div>
+  <button class="btn main block" style="margin-top:14px" onclick="assignSave('${pid}')">Сохранить</button>
+  <a class="btn link block" style="margin-top:6px" href="#team">Добавить человека в команду</a>`);
+}
+function assignSave(pid) {
+  const p = PR(pid);
+  p.team = [...document.querySelectorAll('#as-list .opt.on')].map(b => b.dataset.id);
+  logTo(p, 'Ведут: ' + (p.team.map(id => TM(id)?.name).filter(Boolean).join(', ') || 'никто'));
+  save(); closeSheet(); route(); toast('Сохранено');
+}
+function measCard(p) {
+  const m = p.meas, who = m && TM(m.who);
+  return `<div class="sec"><h2>Замер</h2></div><div class="card"><div class="row"><div class="sp">${m ? `<b>${dayWord(m.ts)}, ${hmOf(m.ts)}</b><div class="hint">${who ? esc(who.name) + ' · ' : ''}${esc(p.addr || 'адрес не указан')}</div>`
+    : p.measure ? `<b>Клиент записался</b><div class="hint">${esc(p.measure.when)}</div>` : '<span class="hint">Время замера не назначено</span>'}</div>
+    <button class="btn sm" onclick="measSheet('${p.id}')">${m ? 'Перенести' : 'Назначить'}</button></div></div>`;
+}
+function measSheet(pid) {
+  const p = PR(pid), tomorrow = new Date(Date.now() + DAYMS); tomorrow.setHours(12, 0, 0, 0);
+  const m = p.meas || { ts: tomorrow.getTime(), who: ((S.team || []).find(x => x.role === 'measure') || {}).id };
+  sheet(`<h3>Замер · ${esc(p.client || '')}</h3>
+  <label class="f">Когда</label><input class="in" type="datetime-local" id="ms-ts" value="${ymdOf(m.ts)}T${hmOf(m.ts)}">
+  <label class="f">Кто едет</label><div class="chips wrap" id="ms-who">${(S.team || []).map(x => `<button class="chip ${m.who === x.id ? 'on' : ''}" data-id="${x.id}" onclick="pickOne(this)">${esc(x.name)}</button>`).join('')}</div>
+  <label class="f">Адрес</label><input class="in" id="ms-adr" value="${esc(p.addr || '')}" placeholder="Улица, дом, квартира">
+  <button class="btn main block" style="margin-top:16px" onclick="measSave('${pid}')">Сохранить</button>`);
+}
+function measSave(pid) {
+  const p = PR(pid), ts = new Date($('#ms-ts').value).getTime();
+  if (!ts) { toast('Укажите дату и время'); return; }
+  const who = $('#ms-who .chip.on')?.dataset.id || null;
+  p.meas = { ts, who }; p.addr = $('#ms-adr').value.trim() || p.addr;
+  if (who && !(p.team || []).includes(who)) p.team = (p.team || []).concat(who);
+  logTo(p, `Замер: ${dayWord(ts)}, ${hmOf(ts)}${TM(who) ? ' · ' + TM(who).name : ''}`);
+  const chat = S.chats.find(c => c.kind === 'dm' && c.project === pid);
+  if (chat) chat.msgs.push({ sys: true, text: `Замер назначен: ${new Date(ts).toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' })}, ${hmOf(ts)}`, at: Date.now() });
+  save(); closeSheet(); route(); toast('Замер назначен');
+}
+function openCfg(pid) {
+  const p = PR(pid);
+  if (CFG && CFG.kind && CFG.kind !== 'facades') saveDraft();
+  CFG = p.cfg ? JSON.parse(JSON.stringify(p.cfg)) : newSet(KIND_OF[p.what] || 'kitchen');
+  CFG.id = pid; CFG.name = p.name; SEL = null;
+  location.hash = 'build';
+  toast(p.cfg ? 'Открыли проект заказа ' + p.order : 'Соберите проект и нажмите «Готово» → «Сохранить в заказ»');
+}
+
+// конструктор у мебельщика: проект сразу превращается в заказ или КП
+const _doneSetBase = doneSet;
+doneSet = function () {
+  if (S.role !== 'pro') return _doneSetBase();
+  const e = estimate(CFG);
+  if (!e.n && !usedW(CFG)) { toast('Сначала добавьте модули'); return; }
+  const o = CFG.id && PR(CFG.id) && PR(CFG.id).producer === 'yana' && PR(CFG.id).stage >= 0 ? PR(CFG.id) : null;
+  sheet(`<h3>Проект готов</h3><p class="hint">≈ ${rub(e.total)} · ${PRODUCTS[CFG.kind].n.toLowerCase()}, ${nFac(e.n)}</p>
+  ${o ? `<button class="opt" onclick="cfgToOrder('${o.id}')"><div class="ic">${I.orders}</div><div class="sp"><b>Сохранить в заказ ${o.order}</b><div class="s">${esc(o.client || '')} · проект и смета обновятся</div></div>›</button>` : ''}
+  <button class="opt" onclick="cfgOrderSheet()"><div class="ic">${I.orders}</div><div class="sp"><b>${o ? 'Новый заказ из проекта' : 'Создать заказ'}</b><div class="s">Клиент, телефон и срок — заказ появится в воронке</div></div>›</button>
+  <button class="opt" onclick="cfgKP()"><div class="ic">${I.kp}</div><div class="sp"><b>Сделать КП</b><div class="s">Смета станет КП: отправите ссылкой или PDF</div></div>›</button>
+  <button class="opt" onclick="saveSet('link')"><div class="ic">🔗</div><div class="sp"><b>Ссылка для клиента</b><div class="s">Посмотрит в 3D и согласует без регистрации</div></div>›</button>
+  <button class="opt" onclick="printKP()"><div class="ic">${I.proj}</div><div class="sp"><b>Скачать PDF</b><div class="s">Схема, смета и размеры фасадов</div></div>›</button>`);
+};
+const cfgCopy = () => { const c = JSON.parse(JSON.stringify(CFG)); delete c.id; delete c.name; return c; };
+const cfgName = () => CFG.name || PRODUCTS[CFG.kind].n + ' ' + (usedW(CFG) / 1000).toFixed(1).replace('.', ',') + ' м';
+function cfgToOrder(pid) {
+  const p = PR(pid), e = estimate(CFG);
+  Object.assign(p, { kind: 'set', cfg: cfgCopy(), model: CFG.model, color: CFG.color, cover: CFG.cover, items: e.facades });
+  logTo(p, 'Проект обновлён в конструкторе'); save(); closeSheet(); location.hash = 'order/' + pid; toast('Проект сохранён в заказ ' + p.order);
+}
+function cfgOrderSheet() {
+  sheet(`<h3>Новый заказ</h3><p class="hint">${esc(cfgName())} · ≈ ${rub(estimate(CFG).total)}</p>
+  <label class="f">Клиент</label><input class="in" id="co-client" placeholder="Имя">
+  <label class="f">Телефон</label><input class="in" id="co-phone" inputmode="tel" placeholder="+7">
+  <label class="f">Сдать до</label><input class="in" id="co-due" type="date">
+  <button class="btn main block" style="margin-top:16px" onclick="cfgOrderSave()">Создать заказ</button>`);
+}
+function cfgOrderSave() {
+  if (!gate('orders')) return;
+  const e = estimate(CFG), due = $('#co-due').value;
+  const p = newOrder({ kind: 'set', name: cfgName(), cfg: cfgCopy(), model: CFG.model, color: CFG.color, cover: CFG.cover, items: e.facades, client: $('#co-client').value.trim() || 'Клиент', phone: $('#co-phone').value.trim(), due: due ? new Date(due + 'T12:00').getTime() : null, src: 'manual' });
+  CFG.id = p.id; CFG.name = p.name; save();
+  closeSheet(); toast(`Заказ ${p.order} создан`); location.hash = 'order/' + p.id;
+}
+function cfgKP() {
+  if (!gate('kp')) return;
+  const o = CFG.id && PR(CFG.id) && PR(CFG.id).producer === 'yana' ? PR(CFG.id) : null;
+  const k = newKP({ client: o ? o.client || '' : '', phone: o ? o.phone || '' : '', title: cfgName(), order: o ? o.id : null, lines: kpLinesOf({ cfg: CFG }), cfg: cfgCopy() });
+  if (o) { o.kp = k.id; logTo(o, 'Создано ' + kpNo(k)); save(); }
+  closeSheet(); location.hash = 'kp/' + k.id;
+}
+
+// ---------- Базис: ведомость деталей в новый или в открытый заказ ----------
+async function readTable(f) {
+  if (/\.(csv|txt)$/i.test(f.name)) {
+    let txt = await f.text();
+    if (/�/.test(txt)) txt = new TextDecoder('windows-1251').decode(await f.arrayBuffer());
+    const first = txt.split('\n')[0], sep = (first.match(/;/g) || []).length >= (first.match(/\t/g) || []).length ? ';' : '\t';
+    return txt.split(/\r?\n/).map(l => l.split(sep).map(c => c.replace(/^"|"$/g, '').trim()));
+  }
+  const X = await loadXLSX(), wb = X.read(await f.arrayBuffer());
+  return X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: '' });
+}
+const _importPartsBase = importParts;
+importParts = function (pid) {
+  if (S.role !== 'pro') return _importPartsBase();
+  if (!gate('basis')) return;
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.xlsx,.xls,.csv,.txt';
+  inp.onchange = async () => {
+    const f = inp.files[0]; if (!f) return;
+    let rows; try { rows = await readTable(f); } catch (e) { toast('Не получилось прочитать файл'); return; }
+    const parts = parsePartRows(rows);
+    if (!parts.length) { toast('Не нашли колонки «Длина», «Ширина» и «Количество»'); return; }
+    (S.usage = S.usage || {}).basis = (S.usage.basis || []).concat(Date.now());
+    const n = plural(parts.reduce((a, x) => a + x.q, 0), 'деталь', 'детали', 'деталей'), p0 = typeof pid === 'string' && PR(pid);
+    if (p0) { p0.parts = parts; logTo(p0, `Ведомость из Базиса: ${f.name}, ${n}`); save(); route(); toast(`В заказ добавлено: ${n}`); return; }
+    const p = newOrder({ name: f.name.replace(/\.[^.]+$/, ''), client: 'Из Базиса', parts, src: 'basis' });
+    PARTS_TAB = 'cut'; location.hash = 'parts/' + p.id;
+    toast(`Заказ ${p.order}: ${n}. Клиента впишите в заказе`);
+  };
+  inp.click();
+};
+
+// ---------- КП ----------
+const KP_ST = { draft: ['Черновик', ''], sent: ['Отправлено', 'acc'], accepted: ['Принято', 'ok'], declined: ['Отказ', 'bad'] };
+const kpNo = k => 'КП-' + String(k.no).padStart(4, '0');
+const KPx = id => (S.kps || []).find(k => k.id === id);
+const kpSub = k => k.lines.reduce((a, l) => a + toNum(l.q) * toNum(l.p), 0);
+const kpTotal = k => Math.round(kpSub(k) * (1 - toNum(k.disc) / 100));
+function kpLinesOf(p) {
+  if (p.cfg) {
+    const e = estimate(p.cfg);
+    return e.lines.filter(l => l.sum > 0).map(l => ({ n: decComma(l.n + (l.note ? ': ' + l.note : '')), q: 1, u: 'компл.', p: r10(l.sum) }))
+      .concat(e.assembly ? [{ n: 'Сборка и установка', q: 1, u: 'усл.', p: r10(e.assembly) }] : []);
+  }
+  if (p.parts && (p.sum == null || p.sum === '')) return [{ n: 'Материалы по ведомости Базиса: ЛДСП и ХДФ', q: 1, u: 'компл.', p: r10(price({ kind: 'parts', parts: p.parts })) }, { n: 'Изготовление, сборка и монтаж', q: 1, u: 'усл.', p: 0 }];
+  if (!p.kind && p.items && p.items.length) return [{ n: decComma(`Фасады ${M(p.model).name}, ${C(p.color).n.toLowerCase()}, ${CV(p.cover).n.toLowerCase()}: ${pcs(p)} шт, ${area(p).toFixed(2)} м²`), q: 1, u: 'компл.', p: r10(price(p)) }];
+  return [{ n: p.name || 'Изделие по проекту', q: 1, u: 'компл.', p: orderSum(p) }];
+}
+function newKP(o) {
+  S.kps = S.kps || [];
+  const k = { id: 'k' + Date.now(), no: (S.kpSeq = (S.kpSeq || 0) + 1), created: Date.now(), status: 'draft', disc: 0, days: pv('x.days'), pre: 50, warr: 12, note: '', lines: [{ n: '', q: 1, u: 'шт', p: 0 }], ...o };
+  k.valid = k.valid || k.created + 14 * DAYMS;
+  S.kps.unshift(k); save(); return k;
+}
+function kpFromOrder(pid) {
+  if (!gate('kp')) return;
+  const p = PR(pid);
+  const k = newKP({ client: p.client || '', phone: p.phone || '', title: p.name, order: p.id, lines: kpLinesOf(p), cfg: p.cfg ? JSON.parse(JSON.stringify(p.cfg)) : null });
+  p.kp = k.id; logTo(p, 'Создано ' + kpNo(k)); save(); location.hash = 'kp/' + k.id;
+}
+function kpNew() { if (!gate('kp')) return; const k = newKP({ client: '', title: '' }); location.hash = 'kp/' + k.id; }
+
+let KF = 'all';
+function vKPs(v) {
+  const all = S.kps || [], list = all.filter(k => KF === 'all' || k.status === KF);
+  const lim = tier().lim.kp, used = all.filter(k => inMonth(k.created)).length;
+  const sent = all.filter(k => k.status !== 'draft'), acc = all.filter(k => k.status === 'accepted');
+  v.innerHTML = pageTop('КП', 'Коммерческие предложения клиентам', '<button class="btn sm main" onclick="kpNew()">+ КП</button>') + `
+  ${lim !== Infinity ? `<a class="note trial" href="#plans">В этом месяце ${used} из ${lim} КП на тарифе «Старт». Без ограничений — на «Мастере» ›</a>` : ''}
+  <div class="kpi3">
+    <div class="kpi"><span class="kl"><i style="background:#3b82f6"></i>Отправлено</span><b>${sent.length}</b><small>${short(sent.reduce((a, k) => a + kpTotal(k), 0))}</small></div>
+    <div class="kpi"><span class="kl"><i style="background:#22c55e"></i>Принято</span><b>${acc.length}</b><small>${short(acc.reduce((a, k) => a + kpTotal(k), 0))}</small></div>
+    <div class="kpi"><span class="kl"><i style="background:#8b5cf6"></i>Конверсия</span><b>${sent.length ? Math.round(acc.length / sent.length * 100) : 0}%</b><small>приняли</small></div>
+  </div>
+  <div class="chips" style="margin-top:14px">${[['all', 'Все'], ['draft', 'Черновики'], ['sent', 'Отправлены'], ['accepted', 'Приняты'], ['declined', 'Отказ']].map(([k, n]) => `<button class="chip ${KF === k ? 'on' : ''}" onclick="KF='${k}';route()">${n}</button>`).join('')}</div>
+  ${list.length ? `<div class="card list" style="padding:0 14px;margin-top:10px">${list.map(k => `<a class="li" href="#kp/${k.id}" style="display:block">
+    <div class="row"><span class="t sp ell">${esc(k.client || 'Клиент не указан')}</span><b style="font-size:14px">${rubx(kpTotal(k))}</b></div>
+    <div class="row"><span class="s sp ell">${kpNo(k)} · ${esc(k.title || 'Без названия')} · ${dmyOf(k.created)}</span><span class="tag ${KP_ST[k.status][1]}">${KP_ST[k.status][0]}</span></div></a>`).join('')}</div>`
+    : '<div class="empty"><b>Здесь пусто</b>Сделайте КП из заказа, из конструктора или с нуля.</div>'}
+  <p class="hint" style="margin:12px 4px">КП делается из заказа, из сметы в конструкторе или с нуля. Клиент получает ссылку и принимает предложение в один клик — вам приходит сообщение в WhatsApp.</p>`;
+}
+function vKP(v, id) {
+  const k = KPx(id);
+  if (!k) { bar('КП', 'kps'); v.innerHTML = '<div class="empty"><b>КП не найдено</b></div>'; return; }
+  const o = k.order && PR(k.order), sub = kpSub(k), tot = kpTotal(k);
+  bar(`${kpNo(k)}${k.client ? ' · ' + esc(k.client) : ''}`, o ? 'order/' + o.id : 'kps');
+  v.innerHTML = `
+  <div class="seg wide" style="margin:4px 0 12px">${Object.entries(KP_ST).map(([s, [n]]) => `<button class="${k.status === s ? 'on' : ''}" onclick="kpStatus('${k.id}','${s}')">${n}</button>`).join('')}</div>
+  <div class="card">
+    <label class="f" style="margin-top:0">Клиент</label><input class="in" value="${esc(k.client || '')}" placeholder="Имя клиента" onchange="kpF('${k.id}','client',this.value)">
+    <div class="two"><div><label class="f">Телефон</label><input class="in" inputmode="tel" value="${esc(k.phone || '')}" placeholder="+7" onchange="kpF('${k.id}','phone',this.value)"></div>
+      <div><label class="f">Что предлагаем</label><input class="in" value="${esc(k.title || '')}" placeholder="Кухня 3 м" onchange="kpF('${k.id}','title',this.value)"></div></div>
+    ${o ? `<a class="pcard" style="margin-top:12px" href="#order/${o.id}"><div class="fi">${I.orders}</div><div class="sp"><b style="font-size:14px">Заказ ${o.order}</b><div class="hint">${esc(o.client || '')} · ${SET_STAGES[colOf(o)].t.toLowerCase()}</div></div>›</a>` : ''}
+  </div>
+  ${k.cfg ? `<div class="scheme" style="margin-top:10px"><div class="svgwrap">${renderFront(wallOf(k.cfg, 'A'), 'front', { mini: true })}</div></div>` : ''}
+  <div class="sec"><h2>Позиции</h2><span class="hint">${k.lines.length}</span></div>
+  ${k.lines.map((l, i) => `<div class="card kpl">
+    <div class="row" style="gap:6px;align-items:flex-start"><textarea class="in sp kpname" rows="${Math.min(4, Math.max(1, Math.ceil((l.n || '').length / 30)))}" placeholder="Например: корпус кухни, ЛДСП Egger" onchange="kpL('${k.id}',${i},'n',this.value)">${esc(l.n)}</textarea><button class="x" aria-label="Удалить позицию" onclick="kpDel('${k.id}',${i})">×</button></div>
+    <div class="kpn">
+      <label><span>Кол-во</span><input class="in" inputmode="decimal" value="${String(l.q).replace('.', ',')}" onchange="kpL('${k.id}',${i},'q',this.value)"></label>
+      <label><span>Ед.</span><input class="in" value="${esc(l.u)}" onchange="kpL('${k.id}',${i},'u',this.value)"></label>
+      <label><span>Цена, ₽</span><input class="in" inputmode="numeric" value="${l.p}" onchange="kpL('${k.id}',${i},'p',this.value)"></label>
+    </div>
+    <div class="kpsum"><span class="hint">Сумма</span><b>${rubx(toNum(l.q) * toNum(l.p))}</b></div></div>`).join('')}
+  <button class="btn block" style="margin-top:8px" onclick="kpAdd('${k.id}')">+ Добавить позицию</button>
+  <div class="card" style="margin-top:12px">
+    <div class="row"><span class="sp">Сумма позиций</span><b>${rubx(sub)}</b></div>
+    <div class="row" style="margin-top:8px"><span class="sp">Скидка, %</span><input class="in" style="width:96px;text-align:right" inputmode="decimal" value="${k.disc || 0}" onchange="kpF('${k.id}','disc',Math.min(100,Math.max(0,toNum(this.value))))"></div>
+    <div class="row" style="margin-top:12px"><b class="sp" style="font-size:17px">Итого</b><b style="font-size:22px">${rubx(tot)}</b></div>
+  </div>
+  <div class="sec"><h2>Условия</h2></div>
+  <div class="card kpc">
+    <label><span>Срок, раб. дней</span><input class="in" inputmode="numeric" value="${k.days}" onchange="kpF('${k.id}','days',Math.round(toNum(this.value)))"></label>
+    <label><span>Предоплата, %</span><input class="in" inputmode="numeric" value="${k.pre}" onchange="kpF('${k.id}','pre',Math.round(toNum(this.value)))"></label>
+    <label><span>Гарантия, мес.</span><input class="in" inputmode="numeric" value="${k.warr}" onchange="kpF('${k.id}','warr',Math.round(toNum(this.value)))"></label>
+    <label><span>Действует до</span><input class="in" type="date" value="${ymdOf(k.valid)}" onchange="this.value&&kpF('${k.id}','valid',new Date(this.value+'T12:00').getTime())"></label>
+  </div>
+  <label class="f">Комментарий для клиента</label><textarea class="in" rows="3" placeholder="Например: цена с доставкой по городу" onchange="kpF('${k.id}','note',this.value)">${esc(k.note || '')}</textarea>
+  <button class="btn main block" style="margin-top:16px" onclick="kpSend('${k.id}')">Отправить клиенту</button>
+  <div class="row" style="gap:8px;margin-top:8px">
+    <button class="btn sp" onclick="kpPrint('${k.id}')">Скачать PDF</button>
+    ${o ? '' : `<button class="btn sp" onclick="kpToOrder('${k.id}')">Сделать заказ</button>`}
+  </div>
+  <button class="btn link block" style="margin-top:10px;color:var(--bad)" onclick="if(confirm('Удалить ${kpNo(k)}?'))kpRemove('${k.id}')">Удалить КП</button>`;
+}
+function kpF(id, f, val) { const k = KPx(id); if (!k) return; k[f] = val; save(); route(); }
+function kpL(id, i, f, val) { const k = KPx(id); k.lines[i][f] = f === 'q' || f === 'p' ? Math.max(0, toNum(val)) : val; save(); route(); }
+function kpAdd(id) { KPx(id).lines.push({ n: '', q: 1, u: 'шт', p: 0 }); save(); route(); setTimeout(() => { const ins = document.querySelectorAll('.kpl'); ins[ins.length - 1]?.querySelector('input')?.focus(); }, 50); }
+function kpDel(id, i) { const k = KPx(id); k.lines.splice(i, 1); if (!k.lines.length) k.lines.push({ n: '', q: 1, u: 'шт', p: 0 }); save(); route(); }
+function kpRemove(id) {
+  const k = KPx(id); S.kps = S.kps.filter(x => x.id !== id);
+  const o = k.order && PR(k.order); if (o && o.kp === id) delete o.kp;
+  save(); location.hash = 'kps';
+}
+function kpStatus(id, s) {
+  const k = KPx(id); if (k.status === s) return;
+  k.status = s;
+  const o = k.order && PR(k.order), ci = stIdx('contract');
+  if (o) logTo(o, `${kpNo(k)}: ${KP_ST[s][0].toLowerCase()}`);
+  if (s === 'accepted' && o && ci >= 0 && o.stage < ci && stagesOf(o) === SET_STAGES) { o.stage = ci; logTo(o, 'Этап: ' + SET_STAGES[ci].t); toast(`КП принято. Заказ ${o.order} → «${SET_STAGES[ci].t}»`); }
+  save(); route();
+  if (s === 'accepted' && !o) sheet(`<h3>КП принято 🎉</h3><p class="hint">Сделаем из него заказ? Клиент, сумма и позиции перенесутся.</p><button class="btn main block" style="margin-top:14px" onclick="kpToOrder('${id}')">Сделать заказ</button>`);
+}
+function kpToOrder(id) {
+  if (!gate('orders')) return;
+  const k = KPx(id), ki = Math.max(0, stIdx('kp')), ci = stIdx('contract');
+  const p = newOrder({ name: k.title || 'Заказ', client: k.client || 'Клиент', phone: k.phone || '', sum: kpTotal(k), src: 'kp', kp: k.id, stage: k.status === 'accepted' && ci >= 0 ? ci : ki, ...(k.cfg ? { kind: 'set', cfg: JSON.parse(JSON.stringify(k.cfg)), model: k.cfg.model, color: k.cfg.color, cover: k.cfg.cover, items: estimate(k.cfg).facades } : {}) });
+  k.order = p.id; save(); closeSheet(); toast(`Заказ ${p.order} создан из ${kpNo(k)}`); location.hash = 'order/' + p.id;
+}
+function kpLink(k) {
+  const co = company();
+  const pack = { co: { n: co.name, c: co.city, t: co.phone, s: co.site }, no: k.no, ti: k.title, cl: k.client, l: k.lines.filter(l => l.n || l.p).map(l => [l.n, l.q, l.u, l.p]), d: k.disc, dy: k.days, pr: k.pre, w: k.warr, v: k.valid, nt: k.note, at: k.created, f: can('brand') ? 0 : 1 };
+  return location.origin + location.pathname + '#kv/' + b64e(JSON.stringify(pack));
+}
+function kpSend(id) {
+  const k = KPx(id);
+  if (!kpTotal(k)) { toast('Впишите цены в позиции'); return; }
+  obSet('kp');
+  if (k.status === 'draft') { k.status = 'sent'; const o = k.order && PR(k.order); if (o) logTo(o, kpNo(k) + ' отправлено'); save(); route(); }
+  const url = kpLink(k), text = `Здравствуйте${k.client ? ', ' + k.client : ''}! Отправляю коммерческое предложение${k.title ? ' «' + k.title + '»' : ''}: ${url}`;
+  sheet(`<h3>Отправить ${kpNo(k)}</h3>
+  <p class="hint">Клиент откроет ссылку с телефона без регистрации: позиции, итог и условия. Нажмёт «Принять» — вам придёт сообщение в WhatsApp.</p>
+  ${k.phone ? `<a class="btn main block" style="margin-top:14px" href="${waOf(k.phone, text)}" target="_blank" rel="noopener">Отправить в WhatsApp</a>` : '<p class="note">Впишите телефон клиента — сможем отправить сразу в WhatsApp.</p>'}
+  <input class="in" style="margin-top:10px" readonly value="${esc(url)}" onclick="this.select()">
+  <div class="row" style="gap:8px;margin-top:8px">
+    <button class="btn sp" onclick="navigator.clipboard.writeText(this.dataset.u).then(()=>toast('Ссылка скопирована'),()=>toast('Выделите и скопируйте ссылку'))" data-u="${esc(url)}">Скопировать</button>
+    <a class="btn sp" href="${esc(url)}" target="_blank" rel="noopener">Как увидит клиент</a>
+  </div>`);
+}
+function vKV(v, data) {
+  let k; try { k = JSON.parse(b64d(data)); } catch (e) { bar('КП', true); v.innerHTML = '<div class="empty"><b>Ссылка повреждена</b>Попросите прислать её ещё раз.</div>'; return; }
+  $('#tabs').style.display = 'none';
+  const no = 'КП-' + String(k.no).padStart(4, '0'), lines = (k.l || []).map(([n, q, u, p]) => ({ n, q, u, p }));
+  const sub = lines.reduce((a, l) => a + toNum(l.q) * toNum(l.p), 0), tot = Math.round(sub * (1 - toNum(k.d) / 100));
+  const msg = `Здравствуйте! Принимаю ${no}${k.ti ? ' «' + k.ti + '»' : ''} на ${rubx(tot).replace(/ /g, ' ')}. Что дальше?`;
+  $('#bar').innerHTML = `<h1>${no}</h1>`;
+  v.innerHTML = `
+  <div class="card row"><div class="ava" style="background:var(--brown)">${initials(k.co.n || 'КП')}</div><div class="sp"><b>${esc(k.co.n)}</b><div class="hint">${esc([k.co.c, k.co.t].filter(Boolean).join(' · '))}</div></div></div>
+  <div class="sec"><h2 style="font-size:21px">${esc(k.ti || 'Коммерческое предложение')}</h2></div>
+  <p class="hint" style="margin:-4px 2px 10px">${no} от ${dmyOf(k.at)}${k.cl ? ' · ' + esc(k.cl) : ''}</p>
+  <div class="card">${lines.map(l => `<div class="eline"><div class="sp"><div>${esc(l.n)}</div>${toNum(l.q) !== 1 ? `<div class="hint">${String(l.q).replace('.', ',')} ${esc(l.u)} × ${rubx(toNum(l.p))}</div>` : ''}</div><b>${rubx(toNum(l.q) * toNum(l.p))}</b></div>`).join('')}
+    ${toNum(k.d) ? `<div class="eline"><span class="sp">Скидка ${k.d}%</span><b>− ${rubx(sub - tot)}</b></div>` : ''}
+    <div class="eline total-line"><span class="sp">Итого</span><b>${rubx(tot)}</b></div></div>
+  <div class="card kvc" style="margin-top:10px"><div><span class="hint">Срок</span><b>${k.dy} раб. дней</b></div><div><span class="hint">Предоплата</span><b>${k.pr}%</b></div><div><span class="hint">Гарантия</span><b>${k.w} мес.</b></div><div><span class="hint">Действует до</span><b>${dmyOf(k.v)}</b></div></div>
+  ${k.nt ? `<p style="margin:12px 2px">${esc(k.nt)}</p>` : ''}
+  ${k.co.t ? `<a class="btn main block" style="margin-top:16px" href="${waOf(k.co.t, msg)}" target="_blank" rel="noopener">Принять предложение</a>
+    <div class="row" style="gap:8px;margin-top:8px"><a class="btn sp" href="${waOf(k.co.t, `Здравствуйте! Вопрос по ${no}: `)}" target="_blank" rel="noopener">Задать вопрос</a><a class="btn sp" href="${telOf(k.co.t)}">Позвонить</a></div>
+    <p class="hint" style="text-align:center;margin-top:8px">Откроется WhatsApp с готовым сообщением</p>` : ''}
+  ${k.f ? '<p class="hint" style="text-align:center;margin-top:18px">Сделано в сервисе «Кромка»</p>' : ''}`;
+}
+function kpPrint(id) {
+  const k = KPx(id), co = company(), brand = can('brand'), sub = kpSub(k), tot = kpTotal(k);
+  const w = window.open('', '_blank');
+  if (!w) { toast('Разрешите всплывающие окна, чтобы скачать PDF'); return; }
+  w.document.write(`<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>${kpNo(k)} · ${esc(k.title || 'КП')}</title>
+  <style>body{font:14px/1.45 Arial,sans-serif;color:#2b241e;max-width:900px;margin:30px auto;padding:0 24px}h1{font-size:22px;margin:16px 0 4px}table{width:100%;border-collapse:collapse;margin-top:12px}td,th{padding:7px 6px;border-bottom:1px solid #e3dbcf;text-align:left;vertical-align:top}td.r,th.r{text-align:right;white-space:nowrap}.muted{color:#7d7064;font-size:12px}.tot td{font-weight:700;font-size:16px;border-top:2px solid #2b241e}.head{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:2px solid #2b241e;padding-bottom:12px}.logo{width:60px;height:60px;object-fit:contain}.cond{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.cond div{background:#f6f2ec;border-radius:8px;padding:8px 10px}svg{width:100%;height:auto;border:1px solid #e3dbcf;border-radius:8px;margin-top:12px}</style></head><body>
+  <div class="head"><div style="display:flex;gap:12px;align-items:center">${brand && co.logo ? `<img class="logo" src="${co.logo}">` : ''}<div><b style="font-size:16px">${esc(co.name)}</b><div class="muted">${esc([co.city, co.phone, co.site].filter(Boolean).join(' · '))}</div>${brand && co.req ? `<div class="muted">${esc(co.req)}</div>` : ''}</div></div>
+    <div style="text-align:right"><div class="muted">Коммерческое предложение</div><b style="font-size:18px">${kpNo(k)}</b><div class="muted">от ${new Date(k.created).toLocaleDateString('ru-RU')}</div></div></div>
+  <h1>${esc(k.title || 'Коммерческое предложение')}</h1>${k.client ? `<div class="muted" style="font-size:14px">Для: ${esc(k.client)}${k.phone ? ', ' + esc(k.phone) : ''}</div>` : ''}
+  ${k.cfg ? allWallsHTML(k.cfg, 'front') : ''}
+  <table><tr><th>Позиция</th><th class="r">Кол-во</th><th class="r">Цена</th><th class="r">Сумма</th></tr>
+  ${k.lines.map(l => `<tr><td>${esc(l.n)}</td><td class="r">${String(l.q).replace('.', ',')} ${esc(l.u)}</td><td class="r">${rubx(toNum(l.p))}</td><td class="r">${rubx(toNum(l.q) * toNum(l.p))}</td></tr>`).join('')}
+  ${toNum(k.disc) ? `<tr><td colspan="3">Скидка ${k.disc}%</td><td class="r">− ${rubx(sub - tot)}</td></tr>` : ''}<tr class="tot"><td colspan="3">Итого</td><td class="r">${rubx(tot)}</td></tr></table>
+  <div class="cond"><div><div class="muted">Срок изготовления</div><b>${k.days} раб. дней</b></div><div><div class="muted">Предоплата</div><b>${k.pre}%</b></div><div><div class="muted">Гарантия</div><b>${k.warr} мес.</b></div><div><div class="muted">Действует до</div><b>${new Date(k.valid).toLocaleDateString('ru-RU')}</b></div></div>
+  ${k.note ? `<p style="margin-top:16px">${esc(k.note)}</p>` : ''}
+  ${brand ? '' : '<p class="muted" style="margin-top:28px;text-align:center">Сделано в сервисе «Кромка»</p>'}
+  <script>setTimeout(()=>print(),300)<\/script></body></html>`);
+  w.document.close();
+}
+
+// ---------- команда ----------
+function vTeam(v) {
+  const t = tier(), act = activeOrders(), nobody = act.filter(p => !(p.team || []).length);
+  v.innerHTML = pageTop('Команда', 'Кто ведёт заказы и что у кого дальше', '<button class="btn sm main" onclick="inviteSheet()">+ Добавить</button>', 'more', 'mob') + `
+  <a class="note trial" href="#plans">${(S.team || []).length} из ${t.lim.team} человек на тарифе «${t.n}»${planId() === 'shop' ? '' : '. Нужно больше? ›'}</a>
+  <div style="display:grid;gap:10px;margin-top:10px">${(S.team || []).map(m => {
+    const mine = act.filter(p => (p.team || []).includes(m.id)), nx = nextTask(m, mine);
+    return `<button class="card member" onclick="memberSheet('${m.id}')">${avaOf(m, 44)}<div class="sp" style="min-width:0;text-align:left">
+      <div class="row"><b class="sp ell">${esc(m.name)}${m.me ? ' <span class="hint">· вы</span>' : ''}</b><span class="tag">${roleName(m.role)}</span></div>
+      <div class="hint">${plural(mine.length, 'заказ', 'заказа', 'заказов')} в работе${m.invited ? ' · приглашён' : ''}</div>${nx ? `<div class="nx">${nx}</div>` : ''}</div></button>`;
+  }).join('')}</div>
+  ${nobody.length ? `<div class="sec"><h2>Без ответственного</h2><span class="hint">${nobody.length}</span></div>
+  <div class="card list" style="padding:0 14px">${nobody.map(p => `<div class="li"><div class="sp" style="min-width:0"><div class="t ell">${esc(p.client || 'Клиент')}</div><div class="s ell">${p.order} · ${esc(p.name)}</div></div><button class="btn sm" onclick="assignSheet('${p.id}')">Назначить</button></div>`).join('')}</div>` : ''}
+  <div class="sec"><h2>Кто что видит</h2>${can('roles') ? '<span class="tag">скоро</span>' : '<span class="tag">тариф «Цех»</span>'}</div>
+  <div class="card list" style="padding:0 14px">${[['Владелец и менеджер', 'Все заказы, КП, деньги и команда'], ['Замерщик', 'Свои замеры: адрес, время, телефон клиента'], ['Дизайнер', 'Проекты, конструктор и КП'], ['Цех', 'Детали, раскрой и сроки, без цен'], ['Монтажник', 'Свои монтажи и адреса']].map(([a, b]) => `<div class="li"><div class="sp"><div class="t">${a}</div><div class="s">${b}</div></div></div>`).join('')}</div>
+  <p class="hint" style="margin:10px 4px">Сотрудники будут входить по номеру телефона и видеть свои заказы. Вход появится в рабочей версии, сейчас это демо.</p>`;
+}
+function nextTask(m, mine) {
+  const ms = mine.filter(p => p.meas && p.meas.who === m.id && daysTo(p.meas.ts) >= 0).sort((a, b) => a.meas.ts - b.meas.ts)[0];
+  if (ms) return `Замер: ${esc(ms.client)}, ${dayWord(ms.meas.ts)} в ${hmOf(ms.meas.ts)}`;
+  const d = mine.filter(p => p.due).sort(byDue)[0];
+  if (!d) return '';
+  return daysTo(d.due) < 0 ? `<span style="color:var(--bad)">Просрочен: ${esc(d.client)}, срок был ${dmyOf(d.due)}</span>` : `Ближайшая сдача: ${esc(d.client)}, ${dayWord(d.due)}`;
+}
+function memberSheet(id) {
+  const m = TM(id); if (!m) return;
+  const mine = activeOrders().filter(p => (p.team || []).includes(id));
+  sheet(`<div class="row" style="gap:12px">${avaOf(m, 48)}<div class="sp"><h3 style="margin:0">${esc(m.name)}</h3><div class="hint">${roleName(m.role)}${m.phone ? ' · ' + esc(m.phone) : ''}</div></div></div>
+  ${m.phone ? `<div class="row" style="gap:8px;margin-top:12px"><a class="btn sp" href="${telOf(m.phone)}">Позвонить</a><a class="btn sp" href="${waOf(m.phone, '')}" target="_blank" rel="noopener">WhatsApp</a></div>` : ''}
+  ${m.role !== 'owner' ? `<label class="f">Роль</label><div class="chips wrap">${ROLES.filter(r => r[0] !== 'owner').map(([r, n]) => `<button class="chip ${m.role === r ? 'on' : ''}" onclick="TM('${id}').role='${r}';save();route();memberSheet('${id}')">${n}</button>`).join('')}</div>` : ''}
+  <label class="f">Заказы в работе · ${mine.length}</label>
+  ${mine.length ? `<div class="card list" style="padding:0 14px">${mine.map(p => `<a class="li" href="#order/${p.id}"><div class="sp" style="min-width:0"><div class="t ell">${esc(p.client || 'Клиент')}</div><div class="s ell">${p.order} · ${esc(p.name)}</div></div>${stageTagPro(p)}</a>`).join('')}</div>` : '<p class="hint">Пока нет заказов</p>'}
+  ${m.me ? '' : `<button class="btn link block" style="margin-top:14px;color:var(--bad)" onclick="if(confirm('Убрать сотрудника из команды?'))memberRemove('${id}')">Убрать из команды</button>`}`);
+}
+function memberRemove(id) {
+  S.team = S.team.filter(m => m.id !== id);
+  S.projects.forEach(p => { if (p.team) p.team = p.team.filter(x => x !== id); });
+  save(); closeSheet(); route(); toast('Убрали из команды');
+}
+function inviteSheet() {
+  if (!gate('team')) return;
+  sheet(`<h3>Добавить в команду</h3>
+  <label class="f">Имя</label><input class="in" id="iv-name" placeholder="Например, Максим">
+  <label class="f">Телефон</label><input class="in" id="iv-phone" inputmode="tel" placeholder="+7">
+  <label class="f">Роль</label><div class="chips wrap" id="iv-role">${ROLES.filter(r => r[0] !== 'owner').map(([r, n], i) => `<button class="chip ${i === 0 ? 'on' : ''}" data-r="${r}" onclick="pickOne(this)">${n}</button>`).join('')}</div>
+  <button class="btn main block" style="margin-top:16px" onclick="inviteSave()">Добавить</button>
+  <p class="hint" style="margin-top:8px">В рабочей версии сотруднику придёт приглашение и он войдёт по номеру телефона.</p>`);
+}
+function inviteSave() {
+  const name = $('#iv-name').value.trim();
+  if (!name) { toast('Впишите имя'); return; }
+  S.team.push({ id: 'u' + Date.now(), name, phone: $('#iv-phone').value.trim(), role: $('#iv-role .chip.on')?.dataset.r || 'manager', color: TEAM_COLORS[S.team.length % TEAM_COLORS.length], invited: true });
+  obSet('team'); save(); closeSheet(); route(); toast(name + ' в команде');
+}
+
+// ---------- «Ещё»: компания, тарифы, прайс, ссылка для клиентов ----------
+function vMore(v) {
+  const co = company(), t = tier(), u = unreadTotal(), left = trialLeft(), th = S.theme || 'indigo';
+  const tile = (href, c, icn, tt, s, badge) => `<a class="tile" href="${href}"><i style="--c:${c}">${icn}</i><b>${tt}</b><span>${s}</span>${badge ? `<em>${badge}</em>` : ''}</a>`;
+  const btile = (js, c, icn, tt, s) => `<button class="tile" onclick="${js}"><i style="--c:${c}">${icn}</i><b>${tt}</b><span>${s}</span></button>`;
+  const li = (href, icn, tt, s, js) => `<${js ? 'button' : 'a'} class="li" ${js ? `onclick="${js}"` : `href="${href}"`}><span class="lic">${icn}</span><div class="sp"><div class="t">${tt}</div><div class="s">${s}</div></div>${I.chev}</${js ? 'button' : 'a'}>`;
+  v.innerHTML = pageTop('Ещё', 'Все разделы и настройки') + `
+  <button class="card cocard" onclick="companySheet()">${co.logo && can('brand') ? `<img src="${co.logo}" class="colo" alt="">` : `<div class="ava" style="background:var(--acc);width:48px;height:48px;font-size:18px">${initials(co.name)}</div>`}
+    <div class="sp" style="min-width:0"><b class="ell">${esc(co.name)}</b><div class="hint">${esc(co.city || '')}${co.city && co.phone ? ' · ' : ''}<span class="nw">${esc(co.phone || '')}</span></div></div><span class="btn sm">Изменить</span></button>
+  <a class="plancard" href="#plans"><div class="sp"><span>Ваш тариф</span><b>«${t.n}»</b><small>${!S.paidPlan && left && S.plan === planId() && planId() !== 'free' ? 'Пробный период: ещё ' + plural(left, 'день', 'дня', 'дней') : t.m ? rub(t.m) + ' в месяц' : 'Бесплатно'}</small></div><span class="pbtn">Тарифы ${I.chev}</span></a>
+  <div class="tiles">
+    ${tile('#team', '#06b6d4', I.team, 'Команда', plural((S.team || []).length, 'человек', 'человека', 'человек'))}
+    ${tile('#build', '#f59e0b', I.build, 'Конструктор', 'Схема, 3D и смета')}
+    ${tile('#chats', '#3b82f6', I.chat, 'Чаты', 'Клиенты и мастера', u)}
+    ${tile('#quick', '#ec4899', I.calc, 'Быстрая цена', 'По вашей ставке')}
+    ${tile('#stages', '#8b5cf6', I.steps, 'Этапы заказа', plural(SET_STAGES.length, 'этап', 'этапа', 'этапов'))}
+    ${tile('#price', '#f97316', I.tag, 'Мой прайс', priceInfo() ? 'Ваш прайс загружен' : 'Примерные цены')}
+    ${btile('importParts()', '#64748b', I.basis, 'Из Базиса', 'Ведомость деталей')}
+    ${btile('clientLinkSheet()', '#0ea5e9', I.link, 'Ссылка клиентам', 'Конструктор для них')}
+  </div>
+  <div class="sec"><h2>Цвет приложения</h2></div>
+  <div class="card themes">${THEMES.map(([id, n, c]) => `<button class="thm-sw ${th === id ? 'on' : ''}" onclick="setTheme('${id}')"><i style="--c:${c}">${th === id ? I.check : ''}</i>${n}</button>`).join('')}</div>
+  <div class="card list" style="margin-top:12px">
+    ${li('#market', I.cat, 'Каталог мастеров', 'Производители, дизайнеры и сборщики')}
+    ${li('#maker/yana', I.user, 'Моя страница в каталоге', 'Как вас видят клиенты')}
+    ${li('', I.eye, 'Посмотреть как клиент', 'Конструктор, проекты и чаты заказчика', "S.role='client';save();location.hash='build';route()")}
+  </div>
+  <button class="btn link block" style="margin-top:16px;color:var(--muted)" onclick="if(confirm('Сбросить все данные демо?'))resetAll()">Сбросить демо-данные</button>`;
+}
+function clientLinkSheet() {
+  obSet('link');
+  const url = location.origin + location.pathname + '#build';
+  sheet(`<h3>Конструктор для ваших клиентов</h3>
+  <p class="hint">Отправьте ссылку клиенту или поставьте на сайт и в соцсети. Клиент соберёт кухню, увидит цену по вашему прайсу и пришлёт проект вам.</p>
+  <input class="in" style="margin-top:12px" readonly value="${esc(url)}" onclick="this.select()">
+  <div class="row" style="gap:8px;margin-top:10px">
+    <button class="btn main sp" data-u="${esc(url)}" onclick="navigator.clipboard.writeText(this.dataset.u).then(()=>toast('Ссылка скопирована'),()=>toast('Выделите и скопируйте ссылку'))">Скопировать</button>
+    <a class="btn sp" href="${waOf('', 'Соберите кухню и сразу узнайте цену: ' + url)}" target="_blank" rel="noopener">WhatsApp</a>
+  </div>`);
+}
+function companySheet() {
+  const co = company(), brand = can('brand');
+  sheet(`<h3>Компания</h3><p class="hint">Эти данные стоят в шапке КП и в ссылке для клиента.</p>
+  <label class="f">Название</label><input class="in" id="cs-name" value="${esc(co.name)}">
+  <div class="two"><div><label class="f">Город</label><input class="in" id="cs-city" value="${esc(co.city || '')}"></div><div><label class="f">Телефон</label><input class="in" id="cs-phone" inputmode="tel" value="${esc(co.phone || '')}"></div></div>
+  <label class="f">Сайт</label><input class="in" id="cs-site" value="${esc(co.site || '')}" placeholder="example.ru">
+  <label class="f">Реквизиты для КП${brand ? '' : ' · тариф «Мастер»'}</label><input class="in" id="cs-req" value="${esc(co.req || '')}" placeholder="ИП Иванов И. И., ИНН 390000000000" ${brand ? '' : 'disabled'}>
+  <label class="f">Логотип${brand ? '' : ' · тариф «Мастер»'}</label>
+  <div class="row">${co.logo ? `<img src="${co.logo}" class="colo" alt="">` : ''}<button class="btn sm" onclick="${brand ? 'pickLogo()' : "upsell('brand')"}">${co.logo ? 'Заменить' : 'Загрузить'}</button>${co.logo ? `<button class="btn sm link" style="color:var(--bad)" onclick="company().logo='';save();companySheet()">Убрать</button>` : ''}</div>
+  <button class="btn main block" style="margin-top:16px" onclick="companySave()">Сохранить</button>`);
+}
+function companySave() {
+  const co = company(), val = id => $('#' + id).value.trim();
+  co.name = val('cs-name') || co.name; co.city = val('cs-city'); co.phone = val('cs-phone'); co.site = val('cs-site');
+  if (can('brand')) co.req = val('cs-req');
+  obSet('company'); save(); closeSheet(); route(); toast('Сохранено');
+}
+function pickLogo() {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+  inp.onchange = () => {
+    const f = inp.files[0]; if (!f) return;
+    const img = new Image(), url = URL.createObjectURL(f);
+    img.onload = () => {
+      const k = Math.min(1, 200 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      company().logo = c.toDataURL('image/png'); URL.revokeObjectURL(url); save(); companySheet();
+    };
+    img.onerror = () => toast('Не получилось открыть картинку');
+    img.src = url;
+  };
+  inp.click();
+}
+
+// ---------- тарифы ----------
+let PLY = false;
+vPlans = function (v) {
+  bar('Тарифы', S.role === 'pro' ? 'more' : 'me');
+  const cur = planId(), left = trialLeft();
+  const btn = t => t.id === cur ? `<button class="btn block" disabled>${!S.paidPlan && left && t.id !== 'free' ? 'Пробный период: ' + plural(left, 'день', 'дня', 'дней') : 'Ваш тариф'}</button>`
+    : t.id === 'free' ? `<button class="btn block" onclick="setPlan('free')">Перейти на «Старт»</button>`
+    : !S.trialUsed ? `<button class="btn main block" onclick="startTrial('${t.id}')">Попробовать 14 дней бесплатно</button>`
+    : `<button class="btn ${t.hit ? 'main' : ''} block" onclick="payDemo('${t.id}')">Подключить</button>`;
+  v.innerHTML = `<p style="margin:4px 0 12px">Начните бесплатно. Платите, когда заказов станет больше: без лимитов, деньги и прибыль, свои этапы и логотип в КП.</p>
+  <div class="seg" style="margin-bottom:12px"><button class="${!PLY ? 'on' : ''}" onclick="PLY=false;route()">Помесячно</button><button class="${PLY ? 'on' : ''}" onclick="PLY=true;route()">За год · 2 месяца в подарок</button></div>
+  <div class="plans3">${TIERS.map(t => `<div class="plan ${t.id === cur ? 'cur' : ''} ${t.hit ? 'hit' : ''}">
+    <div class="row"><h4 class="sp">${t.n}</h4>${t.id === cur ? '<span class="tag ok">Сейчас у вас</span>' : t.hit ? '<span class="tag acc">Популярный</span>' : ''}</div>
+    <div class="pr">${t.m ? (PLY ? rub(t.y) + '<small> / год</small>' : rub(t.m) + '<small> / мес</small>') : '0 ₽'}</div>
+    <div class="hint">${PLY && t.m ? `≈ ${rub(Math.round(t.y / 12))} в месяц · ` : ''}${t.note}</div>
+    <ul class="featl">${t.f.map(([n, val, soon]) => `<li class="${val === false ? 'no' : ''}"><span class="sp">${n}${soon ? ' <span class="tag">скоро</span>' : ''}</span><b>${val === true ? '✓' : val === false ? '—' : val}</b></li>`).join('')}</ul>
+    ${btn(t)}</div>`).join('')}</div>
+  <p class="hint" style="text-align:center;margin-top:12px">Цены предварительные. Заказчикам конструктор и чаты бесплатны всегда.</p>`;
+};
+
+</script>
+<script>
+// Деньги цеха, свои этапы, быстрая цена, QR-бирки, кнопка «Создать» и быстрый старт.
+// Подключается после crm.js и запускает приложение.
+
+// ---------- деньги: оплаты и расходы ----------
+const EXP_CATS = ['Материалы', 'Фурнитура', 'Работа', 'Доставка', 'Аренда', 'Реклама', 'Прочее'];
+const CAT_COL = { 'Материалы': '#f97316', 'Фурнитура': '#8b5cf6', 'Работа': '#0ea5e9', 'Доставка': '#14b8a6', 'Аренда': '#64748b', 'Реклама': '#ec4899', 'Прочее': '#9aa0ae' };
+const expOf = p => (p.exps || []).reduce((a, x) => a + (+x.sum || 0), 0);
+const signed = n => (n < 0 ? '− ' : '') + rubx(Math.abs(n));
+// дата из поля: тот же день — время не трогаем, сегодня — сейчас, другой день — полдень
+function atOf(ymd, keep) {
+  if (!ymd) return keep || Date.now();
+  if (keep && ymdOf(keep) === ymd) return keep;
+  if (ymd === ymdOf(Date.now())) return Date.now();
+  return new Date(ymd + 'T12:00').getTime();
+}
+// одна строка операции: в карточке заказа и на странице «Деньги»
+function opLine(o, inOrder) {
+  const pay = o.k === 'pay', t = pay ? o.n || 'Оплата' : o.cat || 'Расход';
+  const sub = [dmyOf(o.at), inOrder ? '' : o.p ? `${o.p.order} · ${o.p.client || ''}` : 'Общие расходы цеха', !pay && o.n ? o.n : ''].filter(Boolean).join(' · ');
+  const js = pay ? `paySheet('${o.p.id}',${o.i})` : `expSheet(${o.p ? `'${o.p.id}'` : 'null'},${o.i})`;
+  return `<button class="op" onclick="${js}"><span class="opi ${pay ? 'pay' : 'exp'}">${pay ? I.down : I.up}</span><span class="sp"><span class="t ell">${esc(t)}</span><span class="s ell">${esc(sub)}</span></span><b class="${pay ? 'okc' : ''}">${pay ? '+' : '−'} ${rubx(o.sum)}</b></button>`;
+}
+function moneyCard(p) {
+  if (!can('money')) return `<div class="sec"><h2>Деньги</h2></div><div class="card lockc"><div class="fi c" style="--c:#22c55e">${I.money}</div><div class="sp"><b>Оплаты, расходы и прибыль</b><div class="hint">Сколько заплатил клиент, сколько ушло на материалы и сколько вы заработали — на тарифе «Мастер».</div></div><button class="btn sm" onclick="upsell('money')">Открыть</button></div>`;
+  const sum = orderSum(p), paid = paidOf(p), debt = Math.max(0, sum - paid), out = expOf(p), prof = sum - out;
+  const ops = [...(p.pays || []).map((x, i) => ({ ...x, k: 'pay', i, p })), ...(p.exps || []).map((x, i) => ({ ...x, k: 'exp', i, p }))].sort((a, b) => b.at - a.at);
+  return `<div class="sec"><h2>Деньги</h2>${sum ? '' : `<button class="btn link" onclick="editOrderSheet('${p.id}')">Указать сумму</button>`}</div>
+  <div class="card mcard">
+    <div class="m3"><div><span>Сумма</span><b>${sum ? rubx(sum) : '—'}</b></div><div><span>Оплачено</span><b class="okc">${rubx(paid)}</b></div><div><span>Остаток</span><b class="${debt ? 'badc' : ''}">${rubx(debt)}</b></div></div>
+    <div class="pbar"><i style="width:${sum ? Math.min(100, paid / sum * 100) : 0}%"></i></div>
+    <div class="m3 m3b"><div><span>Расходы</span><b>${rubx(out)}</b></div><div><span>Прибыль</span><b class="${prof < 0 ? 'badc' : ''}">${sum && out ? signed(prof) : '—'}</b></div><div><span>Маржа</span><b>${sum && out ? Math.round(prof / sum * 100) + '%' : '—'}</b></div></div>
+    ${ops.length ? `<div class="ops">${ops.map(o => opLine(o, true)).join('')}</div>` : '<p class="hint" style="margin:12px 0 0">Записывайте предоплату и расходы на материалы — прибыль по заказу посчитается сама.</p>'}
+    <div class="row" style="gap:8px;margin-top:12px"><button class="btn sm sp" onclick="paySheet('${p.id}')">+ Оплата</button><button class="btn sm sp" onclick="expSheet('${p.id}')">+ Расход</button></div>
+  </div>`;
+}
+function paySheet(pid, idx) {
+  if (!can('money')) { upsell('money'); return; }
+  const p = PR(pid), x = idx != null ? p.pays[idx] : null, debt = debtOf(p), first = !(p.pays || []).length;
+  const n0 = x ? x.n || 'Оплата' : first ? 'Предоплата' : 'Доплата';
+  const names = [...new Set(['Предоплата', 'Доплата', 'Окончательный расчёт', n0])];
+  sheet(`<h3>${x ? 'Оплата' : 'Новая оплата'} · ${p.order}</h3><p class="hint">${esc(p.client || '')} · сумма заказа ${orderSum(p) ? rubx(orderSum(p)) : 'не указана'}${debt && !x ? ' · осталось ' + rubx(debt) : ''}</p>
+  <label class="f">Сколько получили, ₽</label><input class="in big" id="pay-sum" inputmode="numeric" value="${x ? x.sum : debt ? (first ? Math.round(debt / 200) * 100 : Math.round(debt)) : ''}" placeholder="0">
+  <label class="f">За что</label><div class="chips wrap" id="pay-n">${names.map(t => `<button class="chip ${t === n0 ? 'on' : ''}" onclick="pickOne(this)">${esc(t)}</button>`).join('')}</div>
+  <label class="f">Когда</label><input class="in" type="date" id="pay-at" value="${ymdOf(x ? x.at : Date.now())}">
+  <button class="btn main block" style="margin-top:16px" onclick="paySave('${pid}'${x ? ',' + idx : ''})">${x ? 'Сохранить' : 'Записать оплату'}</button>
+  ${x ? `<button class="btn link block" style="margin-top:6px;color:var(--bad)" onclick="payDel('${pid}',${idx})">Удалить оплату</button>` : ''}`);
+}
+function paySave(pid, idx) {
+  const p = PR(pid), sum = Math.round(toNum($('#pay-sum').value));
+  if (!(sum > 0)) { toast('Впишите сумму'); return; }
+  const n = $('#pay-n .chip.on')?.textContent || 'Оплата';
+  p.pays = p.pays || [];
+  if (idx != null) { const x = p.pays[idx]; Object.assign(x, { sum, n, at: atOf($('#pay-at').value, x.at) }); logTo(p, `Оплата изменена: ${n}, ${rubx(sum)}`); }
+  else { p.pays.push({ at: atOf($('#pay-at').value), sum, n }); logTo(p, `${n}: ${rubx(sum)}`); }
+  save(); closeSheet(); route(); toast(idx != null ? 'Сохранено' : 'Оплата записана');
+}
+function payDel(pid, idx) {
+  const p = PR(pid), x = p.pays[idx];
+  if (!confirm(`Удалить оплату ${rubx(x.sum)}?`)) return;
+  p.pays.splice(idx, 1); logTo(p, `Удалена оплата ${rubx(x.sum)}`);
+  save(); closeSheet(); route(); toast('Оплата удалена');
+}
+// «Записать оплату» из кнопки «Создать» и со страницы «Деньги»: сначала выбираем заказ
+function payPick() {
+  if (!can('money')) { upsell('money'); return; }
+  const list = activeOrders().sort((a, b) => debtOf(b) - debtOf(a));
+  sheet(`<h3>Записать оплату</h3><p class="hint">От какого клиента?</p>
+  ${list.map(p => `<button class="opt" onclick="paySheet('${p.id}')"><div class="sp" style="min-width:0"><b class="ell">${esc(p.client || 'Клиент')}</b><div class="hint ell">${p.order} · ${esc(p.name)}</div></div><span class="hint nw">${debtOf(p) ? 'ост. ' + short(debtOf(p)) : orderSum(p) ? 'оплачен' : 'без суммы'}</span></button>`).join('') || '<div class="empty">Нет заказов в работе</div>'}`);
+}
+function expSheet(pid, idx) {
+  if (!can('money')) { upsell('money'); return; }
+  const p = pid ? PR(pid) : null, list = p ? p.exps || [] : S.exps || [], x = idx != null ? list[idx] : null;
+  const cat = x ? x.cat : p ? 'Материалы' : 'Аренда', orders = activeOrders();
+  if (p && !orders.includes(p)) orders.unshift(p);
+  const arg = p ? `'${p.id}'` : 'null';
+  sheet(`<h3>${x ? 'Расход' : 'Новый расход'}</h3><p class="hint">${p ? `${p.order} · ${esc(p.client || '')}` : 'Общие расходы цеха: аренда, реклама, инструмент'}</p>
+  <label class="f">Сколько потратили, ₽</label><input class="in big" id="ex-sum" inputmode="numeric" value="${x ? x.sum : ''}" placeholder="0">
+  <label class="f">На что</label><div class="chips wrap" id="ex-cat">${EXP_CATS.map(c => `<button class="chip ${c === cat ? 'on' : ''}" onclick="pickOne(this)">${c}</button>`).join('')}</div>
+  <label class="f">Комментарий</label><input class="in" id="ex-n" value="${esc(x ? x.n || '' : '')}" placeholder="Например: ЛДСП Egger, 4 листа">
+  <div class="two"><div><label class="f">Заказ</label><select class="in" id="ex-o"><option value="">Общие расходы цеха</option>${orders.map(o => `<option value="${o.id}" ${p && o.id === p.id ? 'selected' : ''}>${o.order} · ${esc(o.client || '')}</option>`).join('')}</select></div>
+    <div><label class="f">Когда</label><input class="in" type="date" id="ex-at" value="${ymdOf(x ? x.at : Date.now())}"></div></div>
+  <button class="btn main block" style="margin-top:16px" onclick="expSave(${arg}${x ? ',' + idx : ''})">${x ? 'Сохранить' : 'Записать расход'}</button>
+  ${x ? `<button class="btn link block" style="margin-top:6px;color:var(--bad)" onclick="expDel(${arg},${idx})">Удалить расход</button>` : ''}`);
+}
+function expSave(pid, idx) {
+  const sum = Math.round(toNum($('#ex-sum').value));
+  if (!(sum > 0)) { toast('Впишите сумму'); return; }
+  const cat = $('#ex-cat .chip.on')?.textContent || 'Прочее', n = $('#ex-n').value.trim(), to = $('#ex-o').value;
+  const src = pid ? (PR(pid).exps = PR(pid).exps || []) : (S.exps = S.exps || []);
+  const old = idx != null ? src.splice(idx, 1)[0] : null;
+  const e = { at: atOf($('#ex-at').value, old && old.at), sum, cat, n }, dst = to ? PR(to) : null;
+  if (dst) { (dst.exps = dst.exps || []).push(e); logTo(dst, `${old ? 'Расход изменён' : 'Расход'}: ${cat}, ${rubx(sum)}`); }
+  else (S.exps = S.exps || []).push(e);
+  save(); closeSheet(); route(); toast(old ? 'Сохранено' : 'Расход записан');
+}
+function expDel(pid, idx) {
+  const list = pid ? PR(pid).exps : S.exps, x = list[idx];
+  if (!confirm(`Удалить расход ${rubx(x.sum)}?`)) return;
+  list.splice(idx, 1); save(); closeSheet(); route(); toast('Расход удалён');
+}
+
+// ---------- страница «Деньги» ----------
+let MP = 'm', MOPS = 12, MDEB = 5;
+const PERIODS = [['m', 'Этот месяц'], ['pm', 'Прошлый месяц'], ['q', '3 месяца'], ['y', 'Этот год'], ['all', 'Всё время']];
+function periodOf(k) {
+  const d = new Date(), y = d.getFullYear(), m = d.getMonth();
+  if (k === 'm') return [new Date(y, m, 1).getTime(), Infinity];
+  if (k === 'pm') return [new Date(y, m - 1, 1).getTime(), new Date(y, m, 1).getTime()];
+  if (k === 'q') return [new Date(y, m - 2, 1).getTime(), Infinity];
+  if (k === 'y') return [new Date(y, 0, 1).getTime(), Infinity];
+  return [0, Infinity];
+}
+const periodName = k => (PERIODS.find(x => x[0] === k) || PERIODS[0])[1];
+function periodText(k) {
+  const [f, t] = periodOf(k), d = x => new Date(x).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+  return k === 'all' ? 'За всё время' : `${d(f)} — ${d(t === Infinity ? Date.now() : t - 1)}`;
+}
+function allOps() {
+  const ops = [];
+  myOrders().forEach(p => {
+    (p.pays || []).forEach((x, i) => ops.push({ ...x, k: 'pay', i, p }));
+    (p.exps || []).forEach((x, i) => ops.push({ ...x, k: 'exp', i, p }));
+  });
+  (S.exps || []).forEach((x, i) => ops.push({ ...x, k: 'exp', i, p: null }));
+  return ops.sort((a, b) => b.at - a.at);
+}
+function moneyStats(k) {
+  const [from, to] = periodOf(k), inP = t => t >= from && t < to;
+  const ops = allOps().filter(o => inP(o.at)), pays = ops.filter(o => o.k === 'pay'), exps = ops.filter(o => o.k === 'exp');
+  const cats = {}; exps.forEach(o => { const c = o.cat || 'Прочее'; cats[c] = (cats[c] || 0) + o.sum; });
+  const orders = myOrders().filter(p => !isDone(p) || inP(p.doneAt || p.created) || ops.some(o => o.p === p));
+  return { from, to, ops, pays, exps, sIn: pays.reduce((a, o) => a + o.sum, 0), sOut: exps.reduce((a, o) => a + o.sum, 0), cats, orders };
+}
+// обращение по имени, только если первое слово похоже на имя («Семья Гусевых», «ООО …» — без имени)
+const hiName = c => { const w = String(c || '').trim().split(/\s+/)[0]; return !w || w.length < 2 || /^(семья|ооо|ип|ао|зао|оао|клиент|компания|фирма)$/i.test(w) ? '' : ', ' + w; };
+const remindText = p => `Здравствуйте${hiName(p.client)}! Это ${company().name}. По заказу ${p.order} осталось оплатить ${rubx(debtOf(p))}. Спасибо!`;
+function vMoney(v) {
+  const top = pageTop('Деньги', 'Приходы, расходы и прибыль', can('money') ? '<button class="btn sm main" onclick="expSheet(null)">+ Расход</button>' : '');
+  if (!can('money')) { v.innerHTML = top + lockedMoney(); return; }
+  const st = moneyStats(MP), prof = st.sIn - st.sOut;
+  const debts = activeOrders().filter(p => orderSum(p) && debtOf(p) > 0).sort((a, b) => debtOf(b) - debtOf(a)), debtSum = debts.reduce((a, p) => a + debtOf(p), 0);
+  const cats = Object.entries(st.cats).sort((a, b) => b[1] - a[1]), catMax = cats.length ? cats[0][1] : 1;
+  const rows = st.orders.map(p => { const s = orderSum(p), e = expOf(p); return { p, s, e, pr: s - e }; }).filter(r => r.s || r.e).sort((a, b) => (!!b.e - !!a.e) || b.pr - a.pr);
+  v.innerHTML = top + `
+  <div class="chips">${PERIODS.map(([k, n]) => `<button class="chip ${MP === k ? 'on' : ''}" onclick="MP='${k}';MOPS=12;route()">${n}</button>`).join('')}</div>
+  <div class="mk">
+    <div class="mkc"><span class="kl"><i style="background:var(--ok)"></i>Пришло</span><b>${rubx(st.sIn)}</b><small>${plural(st.pays.length, 'оплата', 'оплаты', 'оплат')}</small></div>
+    <div class="mkc"><span class="kl"><i style="background:#f97316"></i>Ушло</span><b>${rubx(st.sOut)}</b><small>${plural(st.exps.length, 'расход', 'расхода', 'расходов')}</small></div>
+    <div class="mkc hl"><span class="kl"><i style="background:var(--acc)"></i>Прибыль</span><b class="${prof < 0 ? 'badc' : ''}">${signed(prof)}</b><small>${st.sIn ? 'маржа ' + Math.round(prof / st.sIn * 100) + '%' : 'приход − расход'}</small></div>
+  </div>
+  <div class="money2"><div>
+    <div class="sec"><h2>Должны клиенты</h2><span class="hint">${debtSum ? rubx(debtSum) : ''}</span></div>
+    ${debts.length ? `<div class="card list debt">${debts.slice(0, MDEB).map(p => `<div class="li"><a class="sp" href="#order/${p.id}"><div class="t ell">${esc(p.client || 'Клиент')}</div><div class="s ell">${p.order} · оплачено ${Math.round(paidOf(p) / orderSum(p) * 100)}%</div></a><b class="amt">${rubx(debtOf(p))}</b>${p.phone ? `<a class="iconbtn wa" href="${waOf(p.phone, remindText(p))}" target="_blank" rel="noopener" title="Напомнить в WhatsApp" aria-label="Напомнить в WhatsApp">${I.wa}</a>` : ''}</div>`).join('')}${debts.length > MDEB ? `<button class="btn link block" onclick="MDEB=99;route()">Показать всех · ${debts.length}</button>` : ''}</div>` : '<div class="card hint">Все клиенты рассчитались.</div>'}
+    <div class="sec"><h2>Операции</h2><span class="hint">${periodName(MP).toLowerCase()}</span></div>
+    ${st.ops.length ? `<div class="card ops opsl">${st.ops.slice(0, MOPS).map(o => opLine(o)).join('')}${st.ops.length > MOPS ? `<button class="btn link block" onclick="MOPS+=30;route()">Показать ещё ${st.ops.length - MOPS}</button>` : ''}</div>` : '<div class="card hint">За этот период операций нет.</div>'}
+    <div class="row" style="gap:8px;margin-top:10px"><button class="btn sp" onclick="payPick()">+ Оплата</button><button class="btn sp" onclick="expSheet(null)">+ Расход</button></div>
+  </div><div>
+    <div class="sec"><h2>Расходы по статьям</h2></div>
+    <div class="card catl">${cats.length ? cats.map(([c, s]) => `<div class="ci"><div class="row"><span class="sp"><i style="background:${CAT_COL[c] || '#9aa0ae'}"></i>${esc(c)}</span><b>${rubx(s)}</b></div><div class="cb"><i style="width:${Math.max(3, s / catMax * 100)}%;background:${CAT_COL[c] || '#9aa0ae'}"></i></div></div>`).join('') : '<span class="hint">Расходов за период нет</span>'}</div>
+    <div class="sec"><h2>Прибыль по заказам</h2></div>
+    ${rows.length ? `<div class="card ptab mtab"><table><tr><th>Заказ</th><th>Сумма</th><th>Расход</th><th>Прибыль</th></tr>${rows.map(r => `<tr onclick="location.hash='order/${r.p.id}'"><td><b>${esc(r.p.client || 'Клиент')}</b><div class="hint">${r.p.order}${isDone(r.p) ? ' · сдан' : ''}</div></td><td>${short(r.s)}</td><td>${short(r.e)}</td>${r.e ? `<td class="${r.pr < 0 ? 'badc' : 'okc'}"><b>${r.pr < 0 ? '−' + short(-r.pr) : short(r.pr)}</b><div class="hint">${r.s ? Math.round(r.pr / r.s * 100) + '%' : ''}</div></td>` : '<td class="hint">нет расходов</td>'}</tr>`).join('')}</table></div>` : '<div class="card hint">Нет заказов за период</div>'}
+    <div class="card exportc"><div class="sp"><b>Отчёт: ${periodName(MP).toLowerCase()}</b><div class="hint">Для себя, бухгалтера или партнёра</div></div><div class="row" style="gap:8px"><button class="btn sm" onclick="moneyPDF()">${I.dl} PDF</button><button class="btn sm" onclick="moneyXLSX()">${I.dl} Excel</button></div></div>
+  </div></div>`;
+}
+function lockedMoney() {
+  return `<div class="card lockbig"><div class="fi c" style="--c:#22c55e">${I.money}</div><h3>Деньги цеха</h3><p class="hint">Оплаты клиентов, расходы на материалы и работу, прибыль по каждому заказу и отчёты в PDF и Excel.</p>
+  <ul class="featl">${['Кто сколько должен — и напоминание в WhatsApp', 'Расходы по статьям: материалы, фурнитура, аренда', 'Прибыль и маржа по каждому заказу', 'Отчёт за месяц в PDF и Excel'].map(t => `<li><span class="sp">${t}</span><b>✓</b></li>`).join('')}</ul>
+  <button class="btn main block" onclick="upsell('money')">Подключить «Мастер»</button></div>`;
+}
+function moneyPDF() {
+  const st = moneyStats(MP), co = company(), prof = st.sIn - st.sOut;
+  const w = window.open('', '_blank');
+  if (!w) { toast('Разрешите всплывающие окна, чтобы скачать PDF'); return; }
+  const rows = st.orders.map(p => [p, orderSum(p), paidOf(p), expOf(p)]).filter(r => r[1] || r[3]);
+  const cats = Object.entries(st.cats).sort((a, b) => b[1] - a[1]);
+  w.document.write(`<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Деньги · ${esc(periodName(MP))}</title>
+  <style>body{font:13px/1.45 Arial,sans-serif;color:#141826;max-width:900px;margin:28px auto;padding:0 24px}h1{font-size:21px;margin:16px 0 2px}h2{font-size:15px;margin:24px 0 6px}table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #e6e8ef;text-align:left;vertical-align:top}th{color:#5f6577;font-weight:600;font-size:12px}.r{text-align:right;white-space:nowrap}.muted{color:#5f6577}.k{display:flex;gap:12px;margin-top:14px}.k div{flex:1;border:1px solid #e6e8ef;border-radius:10px;padding:10px 12px}.k b{display:block;font-size:18px;margin-top:2px}.neg{color:#c8333a}</style></head><body>
+  <div style="display:flex;justify-content:space-between;gap:16px"><div><b style="font-size:15px">${esc(co.name)}</b><div class="muted">${esc([co.city, co.phone].filter(Boolean).join(' · '))}</div></div><div class="muted" style="text-align:right">Сформирован ${new Date().toLocaleDateString('ru-RU')}</div></div>
+  <h1>Деньги: ${esc(periodName(MP).toLowerCase())}</h1><div class="muted">${periodText(MP)}</div>
+  <div class="k"><div>Пришло<b>${rubx(st.sIn)}</b></div><div>Ушло<b>${rubx(st.sOut)}</b></div><div>Прибыль<b class="${prof < 0 ? 'neg' : ''}">${signed(prof)}</b></div></div>
+  <h2>Прибыль по заказам</h2><table><tr><th>Заказ</th><th class="r">Сумма</th><th class="r">Оплачено</th><th class="r">Расходы</th><th class="r">Прибыль</th></tr>
+  ${rows.map(([p, s, pd, e]) => `<tr><td>${p.order} · ${esc(p.client || '')}<div class="muted">${esc(p.name)}</div></td><td class="r">${rubx(s)}</td><td class="r">${rubx(pd)}</td><td class="r">${rubx(e)}</td><td class="r ${s - e < 0 ? 'neg' : ''}">${signed(s - e)}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">Нет заказов</td></tr>'}</table>
+  <h2>Расходы по статьям</h2><table>${cats.map(([c, s]) => `<tr><td>${esc(c)}</td><td class="r">${rubx(s)}</td></tr>`).join('') || '<tr><td class="muted">Расходов нет</td></tr>'}</table>
+  <h2>Операции</h2><table><tr><th>Дата</th><th>Что</th><th>Заказ</th><th class="r">Сумма</th></tr>
+  ${st.ops.map(o => `<tr><td>${new Date(o.at).toLocaleDateString('ru-RU')}</td><td>${esc(o.k === 'pay' ? o.n || 'Оплата' : (o.cat || 'Расход') + (o.n ? ' · ' + o.n : ''))}</td><td>${o.p ? o.p.order + ' · ' + esc(o.p.client || '') : 'Общие'}</td><td class="r ${o.k === 'exp' ? 'neg' : ''}">${o.k === 'pay' ? '+' : '−'} ${rubx(o.sum)}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">Операций нет</td></tr>'}</table>
+  ${can('brand') ? '' : '<p class="muted" style="margin-top:28px;text-align:center">Сделано в сервисе «Кромка»</p>'}
+  <script>setTimeout(()=>print(),300)<\/script></body></html>`);
+  w.document.close();
+}
+async function moneyXLSX() {
+  const st = moneyStats(MP), name = `Деньги — ${periodName(MP)}`;
+  const tot = [['Период', periodText(MP)], ['Пришло, ₽', st.sIn], ['Ушло, ₽', st.sOut], ['Прибыль, ₽', st.sIn - st.sOut], [], ['Расходы по статьям', 'Сумма, ₽'], ...Object.entries(st.cats).sort((a, b) => b[1] - a[1])];
+  const ops = [['Дата', 'Тип', 'Статья', 'Комментарий', 'Заказ', 'Клиент', 'Сумма, ₽'], ...st.ops.map(o => [new Date(o.at).toLocaleDateString('ru-RU'), o.k === 'pay' ? 'Приход' : 'Расход', o.k === 'pay' ? o.n || 'Оплата' : o.cat || 'Прочее', o.k === 'pay' ? '' : o.n || '', o.p ? o.p.order : 'Общие', o.p ? o.p.client || '' : '', o.k === 'pay' ? o.sum : -o.sum])];
+  const ord = [['Заказ', 'Клиент', 'Что', 'Сумма, ₽', 'Оплачено, ₽', 'Расходы, ₽', 'Прибыль, ₽', 'Маржа, %'], ...st.orders.map(p => { const s = orderSum(p), e = expOf(p); return [p.order, p.client || '', p.name, s, paidOf(p), e, s - e, s ? Math.round((s - e) / s * 100) : '']; })];
+  let X; try { X = await loadXLSX(); } catch (e) {
+    const q = v => { const s = String(v ?? ''); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + ops.map(r => r.map(q).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' })); a.download = name + '.csv'; a.click();
+    toast('Нет интернета для Excel — скачали CSV'); return;
+  }
+  const wb = X.utils.book_new(), add = (rows, n, w) => { const ws = X.utils.aoa_to_sheet(rows); ws['!cols'] = w.map(x => ({ wch: x })); X.utils.book_append_sheet(wb, ws, n); };
+  add(tot, 'Итого', [24, 34]); add(ops, 'Операции', [11, 9, 20, 28, 9, 22, 12]); add(ord, 'По заказам', [9, 22, 22, 12, 12, 12, 12, 9]);
+  X.writeFile(wb, name + '.xlsx'); toast('Отчёт скачан');
+}
+
+// ---------- свои этапы заказа ----------
+function vStages(v) {
+  const st = SET_STAGES, last = st.length - 1, locked = !can('stages');
+  const cnt = i => i === last ? myOrders().filter(isDone).length : activeOrders().filter(p => colOf(p) === i).length;
+  v.innerHTML = pageTop('Этапы заказа', 'Как заказ идёт от заявки до сдачи. Назовите этапы по-своему.', '', 'more', 'sub') + `
+  ${locked ? `<div class="card lockc"><div class="fi c" style="--c:#8b5cf6">${I.steps}</div><div class="sp"><b>Свои этапы — на тарифе «Мастер»</b><div class="hint">Сейчас работают 8 стандартных этапов. Добавьте свои: «Согласование цвета», «Покраска», «Сборка в цеху».</div></div><button class="btn sm" onclick="upsell('stages')">Открыть</button></div>` : ''}
+  <div class="card stl">${st.map((s, i) => `<div class="sti" style="--c:${s.c || stColor(i)}"><span class="stn">${i + 1}</span><button class="stx sp" onclick="${locked ? "upsell('stages')" : `stageEdit(${i})`}"><b>${esc(s.t)}</b><span class="s">${esc(s.d || '')}${cnt(i) ? ` · ${plural(cnt(i), 'заказ', 'заказа', 'заказов')}` : ''}</span></button>
+    ${i > 0 && i < last ? `<span class="stb"><button class="iconbtn" ${locked || i === 1 ? 'disabled' : ''} onclick="stageMove(${i},-1)" aria-label="Выше">${I.up}</button><button class="iconbtn" ${locked || i === last - 1 ? 'disabled' : ''} onclick="stageMove(${i},1)" aria-label="Ниже">${I.down}</button></span>` : `<span class="lk">${i ? 'последний' : 'первый'}</span>`}</div>`).join('')}</div>
+  <button class="btn block" style="margin-top:12px" onclick="${locked ? "upsell('stages')" : 'stageEdit(-1)'}">+ Добавить этап</button>
+  ${S.stages && !locked ? '<button class="btn link block" style="margin-top:6px;color:var(--muted)" onclick="stageReset()">Вернуть стандартные этапы</button>' : ''}
+  <p class="hint" style="margin:12px 4px">Первый этап — новая заявка, последний — заказ сдан и уходит в архив. Клиент видит этап своего заказа у себя в проекте.</p>`;
+}
+function stageEdit(i) {
+  if (!can('stages')) { upsell('stages'); return; }
+  const isNew = i < 0, last = SET_STAGES.length - 1;
+  const s = isNew ? { t: '', d: '', c: STAGE_EXTRA[SET_STAGES.length % STAGE_EXTRA.length] } : SET_STAGES[i];
+  const cols = [...new Set([...STAGE_COL, ...STAGE_EXTRA])];
+  sheet(`<h3>${isNew ? 'Новый этап' : 'Этап ' + (i + 1)}</h3>
+  <label class="f">Название</label><input class="in" id="se-t" value="${esc(s.t)}" placeholder="Например: Покраска фасадов" maxlength="40">
+  <label class="f">Что происходит</label><input class="in" id="se-d" value="${esc(s.d || '')}" placeholder="Коротко — это увидит клиент" maxlength="80">
+  <label class="f">Цвет</label><div class="swatches sm" id="se-c">${cols.map(c => `<button class="sw ${c === s.c ? 'on' : ''}" style="background:${c}" data-c="${c}" onclick="pickSw(this)" aria-label="Цвет ${c}"></button>`).join('')}</div>
+  ${isNew ? `<label class="f">Куда поставить</label><select class="in" id="se-pos">${SET_STAGES.slice(0, -1).map((x, k) => `<option value="${k + 1}" ${k === last - 1 ? 'selected' : ''}>После «${esc(x.t)}»</option>`).join('')}</select>` : ''}
+  <button class="btn main block" style="margin-top:16px" onclick="stageSave(${i})">${isNew ? 'Добавить этап' : 'Сохранить'}</button>
+  ${!isNew && i > 0 && i < last ? `<button class="btn link block" style="margin-top:6px;color:var(--bad)" onclick="stageDel(${i})">Удалить этап</button>` : ''}`);
+}
+function pickSw(b) { b.parentNode.querySelectorAll('.sw').forEach(x => x.classList.toggle('on', x === b)); }
+function stageSave(i) {
+  const t = $('#se-t').value.trim(), d = $('#se-d').value.trim(), c = $('#se-c .sw.on')?.dataset.c || STAGE_EXTRA[0];
+  if (!t) { toast('Впишите название этапа'); return; }
+  const list = SET_STAGES.map(s => ({ ...s }));
+  if (i < 0) list.splice(+$('#se-pos').value || list.length - 1, 0, { id: 'st' + Date.now().toString(36), t, d, role: '', c });
+  else Object.assign(list[i], { t, d, c });
+  stagesSave(list); closeSheet(); route(); toast(i < 0 ? 'Этап добавлен' : 'Сохранено');
+}
+function stageMove(i, d) {
+  const j = i + d, last = SET_STAGES.length - 1;
+  if (!can('stages') || i <= 0 || i >= last || j <= 0 || j >= last) return;
+  const list = SET_STAGES.map(s => ({ ...s }));
+  [list[i], list[j]] = [list[j], list[i]];
+  stagesSave(list); route();
+}
+function stageDel(i) {
+  const s = SET_STAGES[i], n = activeOrders().filter(p => colOf(p) === i).length;
+  if (!confirm(`Удалить этап «${s.t}»?${n ? `\nЗаказы на этом этапе (${n}) перейдут на «${SET_STAGES[i - 1].t}».` : ''}`)) return;
+  stagesSave(SET_STAGES.filter((x, k) => k !== i).map(x => ({ ...x }))); closeSheet(); route(); toast('Этап удалён');
+}
+function stageReset() {
+  if (!confirm('Вернуть 8 стандартных этапов? Ваши этапы удалятся, заказы встанут на ближайшие стандартные этапы.')) return;
+  stagesSave(STAGES_DEF.map(s => ({ ...s }))); S.stages = null; save(); route(); toast('Вернули стандартные этапы');
+}
+
+// ---------- быстрая цена по ставке мастера ----------
+let QP = null;
+const QP_MODES = [['kitchen', 'Кухня', 'за погонный метр', 'м'], ['wardrobe', 'Шкаф', 'за погонный метр', 'м'], ['facade', 'Фасады', 'за м²', 'м²']];
+const fmtQty = n => String(Math.round(n * 100) / 100).replace('.', ',');
+function qpInit() {
+  const r = S.rates || (S.rates = { kitchen: 45000, wardrobe: 32000, facade: 11000, mount: 10 });
+  return QP || (QP = { mode: 'kitchen', len: '3', extra: '', mount: String(r.mount ?? 10), deliv: '', disc: '', fac: [{ h: '716', w: '396', q: '6' }] });
+}
+function qpCalc() {
+  const q = qpInit(), rate = toNum(S.rates[q.mode]);
+  // считаем так же, как КП: те же строки и округления — цены совпадут до рубля
+  const qty = Math.round((q.mode === 'facade'
+    ? q.fac.reduce((a, f) => { const ar = toNum(f.h) * toNum(f.w) / 1e6; return a + (ar > 0 ? Math.max(0.1, ar) * Math.max(0, Math.round(toNum(f.q))) : 0); }, 0)
+    : Math.max(0, toNum(q.len))) * 100) / 100;
+  const base = Math.round(qty * rate), extra = toNum(q.extra), mount = r10((base + extra) * toNum(q.mount) / 100), deliv = toNum(q.deliv);
+  const sub = base + extra + mount + deliv, disc = Math.min(100, Math.max(0, toNum(q.disc)));
+  return { qty, rate, base, extra, mount, deliv, sub, disc, total: Math.round(sub * (1 - disc / 100)) };
+}
+function vQuick(v) {
+  const q = qpInit(), md = QP_MODES.find(m => m[0] === q.mode), inp = (val, js, ph, mode = 'numeric', cls = '') => `<input class="in ${cls}" inputmode="${mode}" value="${esc(val)}" placeholder="${ph}" oninput="${js};qpShow()">`;
+  v.innerHTML = pageTop('Быстрая цена', 'Примерная цена по вашей ставке — пока клиент на телефоне', '', 'more', 'mob') + `
+  <div class="seg wide" style="margin-bottom:12px">${QP_MODES.map(([k, n]) => `<button class="${q.mode === k ? 'on' : ''}" onclick="QP.mode='${k}';route()">${n}</button>`).join('')}</div>
+  <div class="qgrid"><div class="card qform">
+    ${q.mode === 'facade' ? `<label class="f" style="margin-top:0">Высота × ширина, мм — и сколько штук</label>
+      ${q.fac.map((f, i) => `<div class="size">${inp(f.h, `QP.fac[${i}].h=this.value`, '716')}<span>×</span>${inp(f.w, `QP.fac[${i}].w=this.value`, '396')}${inp(f.q, `QP.fac[${i}].q=this.value`, 'шт', 'numeric', 'q')}${q.fac.length > 1 ? `<button class="iconbtn" onclick="QP.fac.splice(${i},1);route()" aria-label="Убрать размер">×</button>` : ''}</div>`).join('')}
+      <button class="btn sm link" onclick="QP.fac.push({h:'',w:'',q:'1'});route()">+ Ещё размер</button>`
+    : `<label class="f" style="margin-top:0">Длина ${q.mode === 'kitchen' ? 'кухни' : 'шкафа'}, м</label>${inp(q.len, 'QP.len=this.value', '3', 'decimal', 'big')}`}
+    <label class="f">Ваша ставка, ₽ ${md[2]}</label>${inp(S.rates[q.mode] || '', `S.rates.${q.mode}=Math.round(toNum(this.value));save()`, '0')}
+    <div class="two"><div><label class="f">Допы, ₽</label>${inp(q.extra, 'QP.extra=this.value', 'столешница, техника')}</div>
+      <div><label class="f">Монтаж, %</label>${inp(q.mount, 'QP.mount=this.value;S.rates.mount=toNum(this.value);save()', '0')}</div></div>
+    <div class="two"><div><label class="f">Доставка, ₽</label>${inp(q.deliv, 'QP.deliv=this.value', '0')}</div>
+      <div><label class="f">Скидка, %</label>${inp(q.disc, 'QP.disc=this.value', '0')}</div></div>
+  </div><div id="qp-res"></div></div>
+  <p class="hint" style="margin:12px 4px">Ставку задаёте вы — она запомнится. Точную цену посчитаете в конструкторе или по ведомости Базиса.</p>`;
+  qpShow();
+}
+function qpShow() {
+  const el = $('#qp-res'); if (!el) return;
+  const q = QP, c = qpCalc(), md = QP_MODES.find(m => m[0] === q.mode), off = c.total ? '' : 'disabled';
+  const line = (t, s) => s ? `<div class="ql"><span class="sp">${t}</span><b>${rubx(s)}</b></div>` : '';
+  el.innerHTML = `<div class="card qres"><span class="hint">Примерная цена</span><div class="qtot">${rubx(c.total)}</div>
+    <div class="qls">${line(`${md[1]}: ${fmtQty(c.qty)} ${md[3]} × ${rubx(c.rate)}`, c.base)}${line('Допы', c.extra)}${line(`Монтаж ${fmtQty(toNum(q.mount))}%`, c.mount)}${line('Доставка', c.deliv)}${c.disc ? `<div class="ql"><span class="sp">Скидка ${fmtQty(c.disc)}%</span><b>− ${rubx(c.sub - c.total)}</b></div>` : ''}</div>
+    <button class="btn main block" onclick="qpKP()" ${off}>Сделать КП</button>
+    <div class="row" style="gap:8px;margin-top:8px"><button class="btn sp" onclick="qpSend()" ${off}>Отправить</button><button class="btn sp" onclick="qpOrder()" ${off}>Завести заказ</button></div></div>`;
+}
+function qpText() {
+  const q = QP, c = qpCalc(), md = QP_MODES.find(m => m[0] === q.mode), co = company();
+  return `${md[1]}, ${fmtQty(c.qty)} ${md[3]} — примерно ${rubx(c.total)}${toNum(q.mount) ? ' с монтажом' : ''}${c.deliv ? (toNum(q.mount) ? ' и доставкой' : ' с доставкой') : ''}. Точную цену скажем после замера. ${co.name}${co.phone ? ', ' + co.phone : ''}`;
+}
+function qpSend() {
+  sheet(`<h3>Отправить цену клиенту</h3><p class="hint">Текст можно поправить перед отправкой.</p><textarea class="in" id="qp-t" rows="4">${esc(qpText())}</textarea>
+  <div class="row" style="gap:8px;margin-top:10px"><a class="btn main sp" href="#" target="_blank" rel="noopener" onclick="this.href=waOf('',$('#qp-t').value)">WhatsApp</a><button class="btn sp" onclick="navigator.clipboard.writeText($('#qp-t').value).then(()=>toast('Текст скопирован'),()=>toast('Выделите и скопируйте текст'))">Скопировать</button></div>`);
+}
+function qpKP() {
+  if (!gate('kp')) return;
+  const q = QP, c = qpCalc(), md = QP_MODES.find(m => m[0] === q.mode);
+  const L = [{ n: q.mode === 'facade' ? 'Фасады' : md[1] + ': корпуса и фасады', q: c.qty, u: md[3], p: c.rate }];
+  if (c.extra) L.push({ n: 'Дополнительно: столешница, техника', q: 1, u: 'компл.', p: c.extra });
+  if (c.mount) L.push({ n: 'Монтаж', q: 1, u: 'усл.', p: c.mount });
+  if (c.deliv) L.push({ n: 'Доставка', q: 1, u: 'усл.', p: c.deliv });
+  const k = newKP({ client: '', title: q.mode === 'facade' ? 'Фасады' : `${md[1]} ${fmtQty(c.qty)} м`, lines: L, disc: c.disc });
+  toast('КП создано — впишите клиента'); location.hash = 'kp/' + k.id;
+}
+function qpOrder() {
+  const c = qpCalc();
+  NO = { what: { kitchen: 'Кухня', wardrobe: 'Шкаф' }[QP.mode] || 'Другое', team: [], sum: String(c.total) };
+  newOrderSheet();
+}
+
+// ---------- QR-бирки на детали ----------
+let _qr = null;
+const loadQR = () => _qr || (_qr = new Promise((ok, no) => {
+  if (window.qrcode) return ok(window.qrcode);
+  const s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';
+  s.onload = () => { if (!window.qrcode) { _qr = null; return no(new Error('qr')); } qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8']; ok(window.qrcode); };
+  s.onerror = () => { _qr = null; s.remove(); no(new Error('qr')); };
+  document.head.appendChild(s);
+}));
+// QR в SVG: тёмные клетки одной строки склеиваем в полоски — файл получается маленьким
+function qrSVG(Q, text) {
+  const qr = Q(0, 'M'); qr.addData(text, 'Byte'); qr.make();
+  const n = qr.getModuleCount(), z = 2; let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    if (!qr.isDark(r, c)) continue;
+    let e = c; while (e + 1 < n && qr.isDark(r, e + 1)) e++;
+    d += `M${c + z} ${r + z}h${e - c + 1}v1h-${e - c + 1}z`; c = e;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n + 2 * z} ${n + 2 * z}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+}
+const chunk = (a, n) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, i * n + n));
+function labelsSheet(pid) {
+  const src = partsSource(pid || null);
+  if (!src || !src.parts.length) { toast('Деталей пока нет'); return; }
+  const n = src.parts.reduce((a, p) => a + p.q, 0), L = tier().lim.qr, used = ((S.usage || {}).qr || []).filter(inMonth).length, arg = pid ? `'${pid}'` : 'null';
+  sheet(`<h3>QR-бирки на детали</h3><p class="hint">${plural(n, 'бирка', 'бирки', 'бирок')} — по одной на каждую деталь: заказ, модуль, размер, материал и кромка. Наведите камеру телефона на QR — увидите, что это за деталь.${L === Infinity ? '' : ` На «Старте» ${L} печати в месяц, осталось ${Math.max(0, L - used)}.`}</p>
+  <button class="opt" onclick="printLabels(${arg},'a4')"><div class="fi c" style="--c:#0ea5e9">${I.qr}</div><div class="sp"><b>Лист А4 · 24 бирки</b><div class="hint">Самоклейка 70 × 37 мм, любой принтер · ${plural(Math.ceil(n / 24), 'лист', 'листа', 'листов')}</div></div>${I.chev}</button>
+  <button class="opt" onclick="printLabels(${arg},'th')"><div class="fi c" style="--c:#f97316">${I.tag}</div><div class="sp"><b>Термопринтер 58 × 40 мм</b><div class="hint">Одна бирка — одна этикетка</div></div>${I.chev}</button>`);
+}
+async function printLabels(pid, fmt) {
+  if (!gate('qr')) return;
+  const src = partsSource(pid || null); if (!src) return;
+  const w = window.open('', '_blank');
+  if (!w) { toast('Разрешите всплывающие окна, чтобы печатать бирки'); return; }
+  w.document.write('<p style="font:16px Arial,sans-serif;padding:24px">Готовим бирки…</p>'); w.document.close();
+  let Q; try { Q = await loadQR(); } catch (e) { w.close(); toast('Нужен интернет, чтобы сделать QR-коды'); return; }
+  (S.usage = S.usage || {}).qr = (S.usage.qr || []).concat(Date.now()); save(); closeSheet();
+  const p = pid ? PR(pid) : null, ord = p ? p.order : 'Проект', all = [];
+  src.parts.forEach(x => { for (let k = 0; k < x.q; k++) all.push(x); });
+  const N = all.length, edge = e => { const t = edgeText(e || []); return t === '—' ? 'без кромки' : 'кромка ' + t; }, a4 = fmt === 'a4';
+  const lab = (x, i) => `<div class="lb"><div class="qr">${qrSVG(Q, `${ord} · ${i + 1}/${N}\n${x.mod}: ${x.n}\n${x.L}×${x.W} мм\n${x.mat}\n${edge(x.e)}`)}</div><div class="tx"><div class="h"><b>${esc(ord)}</b><span>${i + 1}/${N}</span></div><div class="n">${esc(x.n)}</div><div class="m">${esc(x.mod)}</div><div class="sz">${x.L}×${x.W}</div><div class="m">${esc(x.mat)}</div><div class="m">${esc(edge(x.e))}</div></div></div>`;
+  const css = a4 ? '@page{size:A4;margin:0}.pg{width:210mm;height:296mm;display:grid;grid-template-columns:repeat(3,70mm);grid-auto-rows:37mm;break-after:page;overflow:hidden}.lb{width:70mm;height:37mm;padding:2.5mm 3mm}.qr{width:27mm;height:27mm}'
+    : '@page{size:58mm 40mm;margin:0}.lb{width:58mm;height:40mm;padding:2mm 2.5mm;break-after:page}.qr{width:24mm;height:24mm}';
+  w.document.open();
+  w.document.write(`<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Бирки · ${esc(ord)}</title><style>${css}
+  *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#000}.lb{display:flex;gap:2mm;align-items:center;overflow:hidden}.qr{flex:none}.qr svg{width:100%;height:100%;display:block}.tx{flex:1;min-width:0;font-size:7.5pt;line-height:1.2}.h{display:flex;justify-content:space-between;font-size:7pt}.n{font-weight:700;font-size:9pt;margin-top:.5mm}.n,.m{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.m{color:#333}.sz{font-weight:700;font-size:12pt;margin:.3mm 0}
+  @media screen{body{background:#e8eaf0;padding:12px}.pg,${a4 ? '.pg' : '.lb'}{background:#fff;margin:0 auto 12px;box-shadow:0 1px 4px rgba(0,0,0,.15)}${a4 ? '.pg .lb{outline:1px dashed #d6dae3}' : ''}}</style></head><body>
+  ${a4 ? chunk(all, 24).map((pg, j) => `<div class="pg">${pg.map((x, k) => lab(x, j * 24 + k)).join('')}</div>`).join('') : all.map(lab).join('')}
+  <script>setTimeout(()=>print(),400)<\/script></body></html>`);
+  w.document.close();
+}
+
+// ---------- кнопка «Создать» ----------
+function plusSheet() {
+  const it = (c, ic, t, s, js) => `<button class="opt" onclick="${js}"><div class="fi c" style="--c:${c}">${ic}</div><div class="sp"><b>${t}</b><div class="hint">${s}</div></div>${I.chev}</button>`;
+  sheet(`<h3>Создать</h3>
+  ${it('#3b82f6', I.orders, 'Новый заказ', 'Клиент, телефон, что делаем', 'newOrderSheet()')}
+  ${it('#8b5cf6', I.kp, 'Коммерческое предложение', 'Позиции, скидка, ссылка клиенту', 'kpNew()')}
+  ${it('#ec4899', I.calc, 'Быстрая цена', 'Сколько стоит — пока клиент на телефоне', "location.hash='quick'")}
+  ${it('#22c55e', I.down, 'Записать оплату', 'Предоплата или доплата по заказу', 'payPick()')}
+  ${it('#f97316', I.up, 'Записать расход', 'Материалы, фурнитура, аренда', 'expSheet(null)')}
+  ${it('#f59e0b', I.build, 'Проект в конструкторе', 'Схема, 3D и смета для клиента', "CFG=null;location.hash==='#build'?route():location.hash='build'")}
+  ${it('#64748b', I.basis, 'Загрузить из Базиса', 'Ведомость деталей → заказ и раскрой', 'closeSheet();importParts()')}`);
+}
+
+// ---------- быстрый старт для нового мебельщика ----------
+const OB = [['company', 'Впишите название и телефон', 'Они будут в шапке КП и в ссылке для клиента', 'companySheet()'],
+  ['order', 'Заведите первый заказ', 'Клиент, телефон, что делаем', 'newOrderSheet()'],
+  ['kp', 'Отправьте клиенту КП', 'Ссылкой в WhatsApp — клиент примет в один клик', "location.hash='kps'"],
+  ['team', 'Добавьте замерщика или монтажника', 'Будет видно, кто ведёт заказ', "location.hash='team'"],
+  ['link', 'Дайте клиентам ссылку на конструктор', 'Клиенты сами соберут кухню и пришлют вам', 'clientLinkSheet()']];
+function obSet(k) { const o = S.ob = S.ob || {}; if (!o[k]) { o[k] = 1; save(); } }
+function obCard() {
+  const o = S.ob || {}, done = OB.filter(x => o[x[0]]).length, next = (OB.find(x => !o[x[0]]) || [])[0];
+  if (o.hide || done === OB.length) return '';
+  return `<div class="card ob"><div class="row"><b class="sp">Быстрый старт · ${done} из ${OB.length}</b><button class="btn link sm" onclick="(S.ob=S.ob||{}).hide=1;save();route()">Скрыть</button></div>
+  <div class="obbar"><i style="width:${Math.max(4, done / OB.length * 100)}%"></i></div>
+  <div class="obl">${OB.map(([k, t, s, js]) => `<button class="obi ${o[k] ? 'done' : k === next ? 'next' : ''}" onclick="${js}"><span class="ck">${o[k] ? I.check : ''}</span><span class="sp"><span class="t">${t}</span>${k === next ? `<span class="s">${s}</span>` : ''}</span>${o[k] ? '' : I.chev}</button>`).join('')}</div>
+  <button class="btn link sm" onclick="howSheet()">Как устроена работа →</button></div>`;
+}
+function howSheet() {
+  const st = [['#3b82f6', I.orders, 'Заявка', 'Клиент звонит, пишет или собирает кухню по вашей ссылке — появляется заказ.'],
+    ['#06b6d4', I.ruler, 'Замер', 'Назначьте замерщика и время — он увидит адрес и телефон клиента.'],
+    ['#8b5cf6', I.kp, 'КП и договор', 'Отправьте КП ссылкой. Клиент нажмёт «Принять» — заказ перейдёт к договору.'],
+    ['#22c55e', I.money, 'Деньги', 'Записывайте предоплату и расходы — прибыль по заказу посчитается сама.'],
+    ['#f97316', I.qr, 'Цех и монтаж', 'Детали из Базиса, раскрой и QR-бирки. Двигайте заказ по этапам до «Готово».']];
+  sheet(`<h3>Как устроена работа</h3>${st.map(([c, ic, t, d], i) => `<div class="hw"><div class="fi c" style="--c:${c}">${ic}</div><div class="sp"><b>${i + 1}. ${t}</b><div class="hint">${d}</div></div></div>`).join('')}
+  <button class="btn main block" style="margin-top:14px" onclick="closeSheet()">Понятно</button>`);
+}
+
+// ---------- запуск ----------
+applyStages(); ensureCRM(); ensureCRM2(); applyTheme(); route();
 
 </script>
 </body>

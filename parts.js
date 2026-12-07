@@ -156,7 +156,8 @@ function vParts(id) {
   let body = '';
   if (PARTS_TAB === 'list') {
     const mods = [...new Set(parts.map(p => p.mod))];
-    body = `${src.imported ? '<div class="note" style="margin-bottom:10px">Детали загружены из файла. Проверьте, что размеры прочитались правильно.</div>' : '<p class="hint" style="margin:0 2px 10px">Типовая сборка: ЛДСП 16 мм, задняя стенка ХДФ, ящики под стандартные направляющие. Размеры под свою фурнитуру проверьте перед распилом.</p>'}
+    body = `${S.role === 'pro' ? `<button class="btn sm soft" style="margin:0 0 12px" onclick="labelsSheet(${id ? `'${id}'` : 'null'})">${I.qr} QR-бирки на детали</button>` : ''}
+    ${src.imported ? '<div class="note" style="margin-bottom:10px">Детали загружены из файла. Проверьте, что размеры прочитались правильно.</div>' : '<p class="hint" style="margin:0 2px 10px">Типовая сборка: ЛДСП 16 мм, задняя стенка ХДФ, ящики под стандартные направляющие. Размеры под свою фурнитуру проверьте перед распилом.</p>'}
     ${mods.map(m => `<div class="sec" style="margin-top:12px"><h2 style="font-size:15px">${esc(m)}</h2></div><div class="card ptab"><table><tr><th>Деталь</th><th>Длина × ширина</th><th>Шт</th><th>Кромка</th></tr>${parts.filter(p => p.mod === m).map(p => `<tr><td>${esc(p.n)}<div class="hint">${esc(p.mat)}${p.note ? ' · ' + esc(p.note) : ''}</div></td><td>${p.L} × ${p.W}</td><td>${p.q}</td><td class="hint">${edgeText(p.e)}</td></tr>`).join('')}</table></div>`).join('')}
     ${fl.length ? `<div class="sec"><h2>Фасады — в цех «Яна»</h2></div><div class="card ptab"><table><tr><th>Высота × ширина</th><th>Шт</th><th>Материал</th></tr>${fl.map(f => `<tr><td>${f.h} × ${f.w}</td><td>${f.q}</td><td class="hint">${esc(f.mat)}</td></tr>`).join('')}</table></div>` : ''}`;
   } else if (PARTS_TAB === 'cut') {
@@ -171,6 +172,11 @@ function vParts(id) {
       <p class="hint" style="margin:4px 0 10px">Список деталей с размерами, кромкой и материалом. Такой файл принимают сервисы распила, его можно загрузить в Базис-Раскрой, Cutting или Астра Раскрой через импорт таблицы.</p>
       <div class="row" style="flex-wrap:wrap;gap:8px"><button class="btn main" onclick="exportParts(${id ? `'${id}'` : ''},'xlsx')">Скачать Excel</button><button class="btn" onclick="exportParts(${id ? `'${id}'` : ''},'csv')">Скачать CSV</button></div>
     </div>
+    ${S.role === 'pro' ? `<div class="card" style="margin-top:12px">
+      <b>Бирки с QR для цеха</b>
+      <p class="hint" style="margin:4px 0 10px">На каждую деталь — бирка: заказ, модуль, размер, материал и кромка. Наклейте — и в цеху не перепутают детали.</p>
+      <button class="btn" onclick="labelsSheet(${id ? `'${id}'` : 'null'})">${I.qr} Напечатать бирки</button>
+    </div>` : ''}
     <div class="card" style="margin-top:12px">
       <b>Загрузить ведомость из Базиса</b>
       <p class="hint" style="margin:4px 0 10px">В Базис-Мебельщике выгрузите ведомость деталей в Excel или CSV и загрузите сюда. Мы найдём колонки с названием, длиной, шириной, количеством, материалом и кромкой, построим раскрой и заведём заказ.</p>

@@ -210,5 +210,4 @@ vOrder = function (id) {
   if (p && (p.cfg || p.parts)) $('#view .card')?.insertAdjacentHTML('afterend', `<a class="btn block" style="margin-top:12px" href="#parts/${id}">Детали и раскрой${p.parts ? ' · из Базиса' : ''}</a>`);
   if (p && p.cfg) $('#view .card')?.insertAdjacentHTML('afterend', `<div class="scheme" style="margin-top:12px"><div class="row" style="margin-bottom:6px"><b class="sp">Чертёж</b><button class="btn sm" onclick="printKP(PR('${id}').cfg, PR('${id}').name)">PDF</button></div><div class="svgwrap">${renderFront(p.cfg, 'draw')}</div></div>`);
 };
-
-route();
+// route() вызывается в конце crm.js
